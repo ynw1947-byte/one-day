@@ -42,21 +42,29 @@ struct ContentView: View {
             } else {
                 OnboardingView(strings: strings)
             }
-
+        }
+        // 过渡页用 overlay 盖在最上层（含首次 onboarding 之前），每次冷启动都显示
+        .overlay {
             if showingSplash {
-                SplashView(strings: strings)
-                    .transition(.opacity)
-                    .zIndex(1)
+                SplashView(strings: strings) {
+                    dismissSplash()
+                }
+                .transition(.opacity)
             }
         }
         .tint(AppTheme.green)
         .environment(\.locale, strings.locale)
         .task {
-            // 过渡页停约 1.8 秒后淡出
-            try? await Task.sleep(nanoseconds: 1_800_000_000)
-            withAnimation(.easeOut(duration: 0.6)) {
-                showingSplash = false
-            }
+            // 停约 2.5 秒后淡出（给足看清那句话的时间；点按可提前跳过）
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            dismissSplash()
+        }
+    }
+
+    private func dismissSplash() {
+        guard showingSplash else { return }
+        withAnimation(.easeOut(duration: 0.6)) {
+            showingSplash = false
         }
     }
 }
