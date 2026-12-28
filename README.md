@@ -1,34 +1,114 @@
-# One Day (一日)
+<p align="center">
+  <img src="Solo/Assets.xcassets/LogoMark.imageset/LogoMark.png" alt="One Day logo" width="140">
+</p>
 
-A private post stream for iOS — a timeline containing only your own posts.
+<h1 align="center">One Day （一日）</h1>
 
-Social media turns us into spectators of other people's lives while our own days go unnoticed. One Day removes the audience: you post text and photos to a feed only you can see, and scroll back through your own life.
+<p align="center"><em>A private post stream for iOS — a timeline containing only your own life.</em></p>
 
-> 无论今天过得如何，都只是一日而已。
-> However today went, it was just one day.
+<p align="center">
+  「无论今天过得如何，都只是一日而已。」<br>
+  <em>However today went, it was just one day.</em>
+</p>
 
-Every launch opens with that line — set vertically, Hong Kong book style, in Chinese — before fading into your timeline.
+---
+
+## Concept
+
+Social media turns us into spectators of other people's lives while our own days go unnoticed. **One Day removes the audience.** You post text and photos to a feed that only you can see, and scroll back through your own life — no followers, no likes, no one else's feed.
+
+The app is built around a single idea: **seeing your own life**. Everything in the design follows from that — it is a diary that borrows the familiar form of a post stream, but the only person in it is you.
+
+## Design decisions
+
+- **A ritual opening.** Every launch begins with a splash page carrying the line above — *「无论今天过得如何，都只是一日而已。」* In Chinese it is set **vertically, column by column from right to left, like a Hong Kong book**; in English it sits horizontally. The page waits for a light tap to enter, so opening the app starts with a pause rather than a feed.
+- **Home is today only.** The home screen shows only today's entries. When a new day begins, it clears itself — yesterday is not gone, it moves into the calendar. The home screen is for the day you are living, not an endless archive.
+- **「我的一日 / My One Day」.** Tapping the home title opens a page where the **calendar and memories live together**: every recorded day on a calendar, and "On This Day" memories from past years. Past days are revisited deliberately, not scrolled past.
+- **Book-page cards.** Each entry on the home screen is laid out like an open book page — **text on the left half, photo on the right half**, split by a faint spine line. The text shows only its opening lines; tapping opens the full entry. A **photo-only entry fills the whole card**, like a picture hung on the wall.
+- **Colour and type.** An orange-yellow ground with green, grey, and black alternating for titles, metadata, and body text. Type is set in **PingFang** throughout — the same quiet, everyday voice in both languages.
+- **Your face in the corner.** On first launch you set an avatar and nickname; they sit in the top-right of the home screen, where the compose button used to be. Composing moved to a single **+** at the bottom centre. The person is present; the action is unobtrusive.
 
 ## Features
 
-- **My One Day home** — your timeline, with your avatar and nickname in the top-right; tap the 「我的一日 / My One Day」 title to open Calendar + Memories together
-- **First-launch onboarding** — set your avatar and nickname; stored locally, no account
-- **Bilingual UI (中文 / English)** — follows the system language by default, switchable in Settings
-- **Post** text + up to 9 photos (photos are copied into the app sandbox, so deleting the originals doesn't affect your entries)
+- **Post** text with up to 9 photos; photos are copied into the app sandbox, so deleting the originals from your photo library does not affect your entries
+- **Home （我的一日）** — today's entries only, book-page cards, avatar + nickname, bottom-centre compose button
 - **Calendar** — see which days you recorded; tap a day to revisit it
-- **Memories** — "On This Day" from past years, plus on-device Vision face counting that visualizes a growing circle of people
-- **Fully local** — SwiftData + app sandbox storage, no backend, no account, no feed
+- **Memories** — "On This Day" from past years, plus an on-device Vision face count that visualises a growing circle of people in your photos
+- **Edit and delete** entries
+- **First-launch onboarding** — avatar and nickname, stored locally; no account
+- **Bilingual UI （中文 / English)** — follows the system language by default, with a manual switch in Settings; the app name itself localises （一日 / One Day)
+- **Fully local** — no backend, no account, no feed, nothing leaves the device
 
-## Tech
+## Tech stack
 
-SwiftUI + SwiftData, local-only architecture. iOS 17+.
+| Area | Choice |
+|---|---|
+| Language / UI | Swift, SwiftUI |
+| Persistence | SwiftData, local-only; photos in the app sandbox |
+| Photos | PhotosUI picker |
+| On-device ML | Vision framework (face counting for Memories) |
+| Localisation | Custom string table with instant switching (system / 中文 / English), localised display name |
+| Platform | iOS 17+ |
 
-## Run it
+There is deliberately no server. A private diary should not need one, and local-only storage keeps the privacy story simple and true: your entries never leave your phone.
 
-1. Open `Solo.xcodeproj` in Xcode (the project codename is Solo; the app display name is 一日 / One Day)
-2. Pick an iPhone simulator and press ▶
+## Screenshots
+
+<!-- Screenshots to be added in screenshots/ (English UI): splash, home, compose, calendar, memories.
+     Example once added:
+     <p align="center">
+       <img src="screenshots/splash.png" width="200">
+       <img src="screenshots/home.png" width="200">
+       <img src="screenshots/calendar.png" width="200">
+     </p>
+-->
+
+*Screenshots coming soon.*
+
+## Project structure
+
+```
+one-day/
+├── Solo.xcodeproj
+└── Solo/                        # project codename "Solo"; display name 一日 / One Day
+    ├── SoloApp.swift            # app entry, SwiftData container
+    ├── Models/
+    │   └── Post.swift           # entry model
+    ├── Services/
+    │   ├── AppSettings.swift    # bilingual strings, profile storage
+    │   ├── FaceCounter.swift    # Vision face counting
+    │   └── PhotoStore.swift     # sandbox photo storage
+    ├── Views/
+    │   ├── ContentView.swift    # root, theme, splash overlay
+    │   ├── AppExtras.swift      # splash, onboarding, My One Day, settings
+    │   ├── TimelineView.swift   # home — today only
+    │   ├── ComposeView.swift    # new entry
+    │   ├── PostDetailView.swift # full entry, edit/delete
+    │   ├── CalendarView.swift   # recorded days
+    │   ├── MemoriesView.swift   # On This Day
+    │   └── Components/
+    │       └── PostCard.swift   # book-page card
+    ├── Assets.xcassets/         # app icon, logo mark
+    ├── en.lproj/                # "One Day"
+    └── zh-Hans.lproj/           # 「一日」
+```
+
+## How to run
+
+1. Clone this repository and open `Solo.xcodeproj` in Xcode
+2. Pick an iPhone simulator and press ▶ (Cmd+R)
 3. For a real device: sign in with your Apple ID under Xcode → Settings → Accounts, select your personal team under Signing & Capabilities, then run
 
-## Status
+## Status and roadmap
 
-v1 working in the simulator, now with bilingual UI, splash quote, and onboarding. v2 UI direction: integrating my original character Jujube into empty states, onboarding, and the app icon.
+**Status: v1.** Working end to end — posting, today-only home, calendar, memories, bilingual UI, onboarding. It runs in the simulator and on device via Xcode; it is **not yet on the App Store**.
+
+Roadmap:
+
+- App Store submission (in progress — developer account, listing materials, screenshots)
+- Screenshots in this README
+- v2 UI direction: integrating my original character **Jujube** into empty states, onboarding, and the app icon
+
+## Author
+
+**Younong Wang** — undergraduate at the University of Toronto (Statistics, with minors in Visual Studies and English). One Day is a self-built project: concept, design, and code are my own.
