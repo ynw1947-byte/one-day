@@ -36,10 +36,13 @@ struct AvatarView: View {
 
 struct SplashView: View {
     let strings: Strings
+    var onTap: () -> Void = {}
 
     var body: some View {
         ZStack {
-            AppTheme.background.ignoresSafeArea()
+            // 全屏不透明底，确保盖住下面所有内容
+            AppTheme.background
+                .ignoresSafeArea()
             VStack(spacing: 40) {
                 Image("LogoMark")
                     .resizable()
@@ -60,6 +63,9 @@ struct SplashView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .contentShape(Rectangle())
+        .onTapGesture { onTap() }
     }
 
     private func verticalColumn(_ text: String) -> some View {
