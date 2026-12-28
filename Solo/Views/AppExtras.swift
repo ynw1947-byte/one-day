@@ -31,7 +31,7 @@ struct AvatarView: View {
 }
 
 // MARK: - Splash / transition page
-// 每次打开先看一遍这句话，停约 1.8 秒淡出进主页。
+// 每次打开先看一遍这句话，轻触任意处进入主页（不自动消失）。
 // 中文竖排（港版书式，从右往左读）；英文横排居中。
 
 struct SplashView: View {
@@ -61,6 +61,14 @@ struct SplashView: View {
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 40)
                 }
+            }
+            // 底部小提示：轻触进入
+            VStack {
+                Spacer()
+                Text(strings.isChinese ? "轻触进入" : "Tap to enter")
+                    .font(AppTheme.font(14, .medium))
+                    .foregroundStyle(AppTheme.gray)
+                    .padding(.bottom, 48)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
