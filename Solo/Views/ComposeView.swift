@@ -5,6 +5,7 @@ import PhotosUI
 // 发帖：文字 + 最多 9 张照片
 // 用 PhotosPicker 选图，不需要相册权限弹窗；发布时照片复制进 app 沙盒
 struct ComposeView: View {
+    let strings: Strings
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
@@ -55,14 +56,14 @@ struct ComposeView: View {
 
                 Spacer()
             }
-            .navigationTitle("新记录")
+            .navigationTitle(strings.newEntry)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }
+                    Button(strings.cancel) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("发布") { Task { await save() } }
+                    Button(strings.publish) { Task { await save() } }
                         .disabled(!canPublish)
                 }
             }
