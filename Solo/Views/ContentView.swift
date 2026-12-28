@@ -54,11 +54,7 @@ struct ContentView: View {
         }
         .tint(AppTheme.green)
         .environment(\.locale, strings.locale)
-        .task {
-            // 停约 2.5 秒后淡出（给足看清那句话的时间；点按可提前跳过）
-            try? await Task.sleep(nanoseconds: 2_500_000_000)
-            dismissSplash()
-        }
+        // 过渡页不自动消失：停留到用户轻触任意处才进入，确保每次打开都看得到那句话
     }
 
     private func dismissSplash() {
