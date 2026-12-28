@@ -6,6 +6,7 @@ struct PostDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     let post: Post
+    let strings: Strings
 
     @State private var isEditing = false
     @State private var draftText = ""
@@ -34,7 +35,7 @@ struct PostDetailView: View {
                 }
 
                 if post.faceCount > 0 {
-                    Label("\(post.faceCount) 个人出现在照片里", systemImage: "person.2")
+                    Label(strings.facesInPhotos(post.faceCount), systemImage: "person.2")
                         .font(AppTheme.font(12, .medium))
                         .foregroundStyle(AppTheme.gray)
                 }
@@ -42,11 +43,11 @@ struct PostDetailView: View {
             .padding()
         }
         .background(AppTheme.background)
-        .navigationTitle("记录")
+        .navigationTitle(strings.entry)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
-                Button("编辑") {
+                Button(strings.edit) {
                     draftText = post.text
                     isEditing = true
                 }
@@ -61,11 +62,11 @@ struct PostDetailView: View {
             NavigationStack {
                 TextEditor(text: $draftText)
                     .padding()
-                    .navigationTitle("编辑文字")
+                    .navigationTitle(strings.editText)
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button("完成") {
+                            Button(strings.done) {
                                 post.text = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
                                 try? modelContext.save()
                                 isEditing = false
@@ -74,10 +75,10 @@ struct PostDetailView: View {
                     }
             }
         }
-        .confirmationDialog("删除这条记录？", isPresented: $showingDeleteConfirm, titleVisibility: .visible) {
-            Button("删除", role: .destructive) { deletePost() }
+        .confirmationDialog(strings.deleteTitle, isPresented: $showingDeleteConfirm, titleVisibility: .visible) {
+            Button(strings.delete, role: .destructive) { deletePost() }
         } message: {
-            Text("文字和照片都会从 app 里一起删掉，不能恢复。")
+            Text(strings.deleteMessage)
         }
     }
 
