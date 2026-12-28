@@ -55,12 +55,13 @@ There is deliberately no server. A private diary should not need one, and local-
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/splash.png" width="260" alt="One Day splash screen — However today went, it was just one day.">
-  <img src="screenshots/calendar.png" width="260" alt="My One Day — calendar view with Memories tab">
-  <!-- More screenshots to be added in this row: home, compose, memories. -->
+  <img src="screenshots/splash.png" width="240" alt="One Day splash screen — However today went, it was just one day.">
+  <img src="screenshots/calendar.png" width="240" alt="My One Day — calendar view with Memories tab">
+  <img src="screenshots/memories.png" width="240" alt="Memories — On This Day and your world in numbers">
+  <!-- More screenshots to be added in this row: home, compose. -->
 </p>
 
-<p align="center"><em>Left: every launch begins with the same sentence — tap to enter. Right: “My One Day”, where past days live in the calendar, next to Memories.</em></p>
+<p align="center"><em>Left: every launch begins with the same sentence — tap to enter. Centre: “My One Day”, where past days live in the calendar. Right: Memories — “On This Day” and a quiet look at your world in numbers.</em></p>
 
 ## Project structure
 
@@ -103,7 +104,7 @@ one-day/
 Roadmap:
 
 - App Store submission (in progress — developer account, listing materials, screenshots)
-- More screenshots in this README (home, compose, calendar, memories)
+- More screenshots in this README (home, compose)
 - v2 UI direction: integrating my original character **Jujube** into empty states, onboarding, and the app icon
 
 ## Author
