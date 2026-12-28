@@ -1,0 +1,52 @@
+import UIKit
+
+// 照片存在 app 自己的沙盒里（Documents/PostImages）。
+// 发布时从系统相册复制一份进来，之后删掉相册原图也不影响帖子。
+enum PhotoStore {
+    private static var directory: URL {
+        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let dir = docs.appendingPathComponent("PostImages", isDirectory: true)
+        if !FileManager.default.fileExists(atPath: dir.path) {
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        }
+        return dir
+    }
+
+    /// 存图进沙盒，返回文件名。会自动压缩到最长边 2048px、JPEG 0.85。
+    static func save(_ image: UIImage) -> String? {
+        let filename = UUID().uuidString + ".jpg"
+        let url = directory.appendingPathComponent(filename)
+        let scaled = image.scaledDown(maxDimension: 2048)
+        guard let data = scaled.jpegData(compressionQuality: 0.85) else { return nil }
+        do {
+            try data.write(to: url, options: .atomic)
+            return filename
+        } catch {
+            return nil
+        }
+    }
+
+    static func load(filename: String) -> UIImage? {
+        let url = directory.appendingPathComponent(filename)
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        return UIImage(data: data)
+    }
+
+    static func delete(filename: String) {
+        let url = directory.appendingPathComponent(filename)
+        try? FileManager.default.removeItem(at: url)
+    }
+}
+
+private extension UIImage {
+    func scaledDown(maxDimension: CGFloat) -> UIImage {
+        let longer = max(size.width, size.height)
+        guard longer > maxDimension, longer > 0 else { return self }
+        let scale = maxDimension / longer
+        let newSize = CGSize(width: size.width * scale, height: size.height * scale)
+        let renderer = UIGraphicsImageRenderer(size: newSize)
+        return renderer.image { _ in
+            self.draw(in: CGRect(origin: .zero, size: newSize))
+        }
+    }
+}
