@@ -1,45 +1,94 @@
 import SwiftUI
 import SwiftData
 
-// 主页：只属于你一个人的帖子流（倒序）
+// 主页：左上「我的一日」标题按钮（点进日历+回忆），右上头像+昵称（点进我的/设置），
+// 底部正中间 + 写日记。中间是只属于你一个人的帖子流（倒序）。
 struct TimelineView: View {
+    let strings: Strings
     @Query(sort: \Post.createdAt, order: .reverse) private var posts: [Post]
+    @AppStorage("nickname") private var nickname = ""
     @State private var showingCompose = false
 
     var body: some View {
         NavigationStack {
-            Group {
-                if posts.isEmpty {
-                    ContentUnavailableView(
-                        "还没有记录",
-                        systemImage: "book.closed",
-                        description: Text("点右上角 + 写下你的第一条日常")
-                    )
-                } else {
-                    List {
-                        ForEach(posts, id: \.id) { post in
-                            NavigationLink {
-                                PostDetailView(post: post)
-                            } label: {
-                                PostCard(post: post)
+            ZStack(alignment: .bottom) {
+                Group {
+                    if posts.isEmpty {
+                        ContentUnavailableView(
+                            strings.emptyTitle,
+                            systemImage: "book.closed",
+                            description: Text(strings.emptyDescription)
+                        )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(AppTheme.background)
+                    } else {
+                        List {
+                            ForEach(posts, id: \.id) { post in
+                                NavigationLink {
+                                    PostDetailView(post: post, strings: strings)
+                                } label: {
+                                    PostCard(post: post)
+                                }
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
                             }
-                            .listRowSeparator(.hidden)
-                            .listRowBackground(Color.clear)
+                            // 给底部 + 按钮留出空间
+                            Color.clear
+                                .frame(height: 72)
+                                .listRowSeparator(.hidden)
+                                .listRowBackground(Color.clear)
                         }
+                        .listStyle(.plain)
+                        .scrollContentBackground(.hidden)
+                        .background(AppTheme.background)
                     }
-                    .listStyle(.plain)
-                    .scrollContentBackground(.hidden)
-                    .background(AppTheme.background)
                 }
-            }
-            .navigationTitle("时间线")
-            .toolbar {
+
+                // 底部正中间：写日记
                 Button { showingCompose = true } label: {
                     Image(systemName: "plus")
+                        .font(.system(size: 26, weight: .semibold))
+                        .foregroundStyle(AppTheme.background)
+                        .frame(width: 64, height: 64)
+                        .background(AppTheme.green)
+                        .clipShape(Circle())
+                        .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
+                }
+                .padding(.bottom, 20)
+                .accessibilityLabel(strings.newEntry)
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink {
+                        MyOneDayView(strings: strings)
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(strings.myOneDay)
+                                .font(AppTheme.font(22, .semibold))
+                                .foregroundStyle(AppTheme.green)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(AppTheme.gray)
+                        }
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        ProfileSettingsView(strings: strings)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text(nickname.isEmpty ? strings.defaultNickname : nickname)
+                                .font(AppTheme.font(15, .medium))
+                                .foregroundStyle(AppTheme.green)
+                                .lineLimit(1)
+                            AvatarView(size: 34)
+                        }
+                    }
                 }
             }
             .sheet(isPresented: $showingCompose) {
-                ComposeView()
+                ComposeView(strings: strings)
             }
         }
     }
