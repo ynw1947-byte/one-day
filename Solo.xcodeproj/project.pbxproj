@@ -19,6 +19,9 @@
 		DA2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift */; };
 		DB2B3C4D5E6F708192A3B4C5D /* PostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2B3C4D5E6F708192A3B4C5D /* PostCard.swift */; };
 		DC2B3C4D5E6F708192A3B4C5D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA2B3C4D5E6F708192A3B4C5D /* Assets.xcassets */; };
+		DD2B3C4D5E6F708192A3B4C5D /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */; };
+		DE2B3C4D5E6F708192A3B4C5D /* AppExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */; };
+		DF2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = CD2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +38,10 @@
 		BE2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoriesView.swift; sourceTree = "<group>"; };
 		BF2B3C4D5E6F708192A3B4C5D /* PostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCard.swift; sourceTree = "<group>"; };
 		CA2B3C4D5E6F708192A3B4C5D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppExtras.swift; sourceTree = "<group>"; };
+		CE2B3C4D5E6F708192A3B4C5D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		CF2B3C4D5E6F708192A3B4C5D /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -65,6 +72,7 @@
 				7A2B3C4D5E6F708192A3B4C5D /* Services */,
 				8A2B3C4D5E6F708192A3B4C5D /* Views */,
 				CA2B3C4D5E6F708192A3B4C5D /* Assets.xcassets */,
+				CD2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings */,
 			);
 			path = Solo;
 			sourceTree = "<group>";
@@ -97,6 +105,7 @@
 			children = (
 				AD2B3C4D5E6F708192A3B4C5D /* PhotoStore.swift */,
 				AE2B3C4D5E6F708192A3B4C5D /* FaceCounter.swift */,
+				CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -110,6 +119,7 @@
 				BC2B3C4D5E6F708192A3B4C5D /* PostDetailView.swift */,
 				BD2B3C4D5E6F708192A3B4C5D /* CalendarView.swift */,
 				BE2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift */,
+				CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */,
 				9A2B3C4D5E6F708192A3B4C5D /* Components */,
 			);
 			path = Views;
@@ -167,6 +177,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = 0A2B3C4D5E6F708192A3B4C5D;
 			productRefGroup = 4A2B3C4D5E6F708192A3B4C5D /* Products */;
@@ -184,6 +195,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DC2B3C4D5E6F708192A3B4C5D /* Assets.xcassets in Resources */,
+				DF2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -205,10 +217,24 @@
 				D92B3C4D5E6F708192A3B4C5D /* CalendarView.swift in Sources */,
 				DA2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift in Sources */,
 				DB2B3C4D5E6F708192A3B4C5D /* PostCard.swift in Sources */,
+				DD2B3C4D5E6F708192A3B4C5D /* AppSettings.swift in Sources */,
+				DE2B3C4D5E6F708192A3B4C5D /* AppExtras.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		CD2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				CE2B3C4D5E6F708192A3B4C5D /* en */,
+				CF2B3C4D5E6F708192A3B4C5D /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		F32B3C4D5E6F708192A3B4C5D /* Debug */ = {
@@ -272,6 +298,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "一日";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -296,6 +323,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "一日";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
