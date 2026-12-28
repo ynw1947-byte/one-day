@@ -2,28 +2,34 @@ import SwiftUI
 import SwiftData
 
 // 主页：左上「我的一日」标题按钮（点进日历+回忆），右上头像+昵称（点进我的/设置），
-// 底部正中间 + 写日记。中间是只属于你一个人的帖子流（倒序）。
+// 底部正中间 + 写日记。主页只显示今天的记录（2026-12-28 定）：
+// 到了新的一天自动清空，以前的日子去「我的一日」里的日历看。
 struct TimelineView: View {
     let strings: Strings
     @Query(sort: \Post.createdAt, order: .reverse) private var posts: [Post]
     @AppStorage("nickname") private var nickname = ""
     @State private var showingCompose = false
 
+    /// 主页只留今天的记录；昨天及以前的在日历里看
+    private var todayPosts: [Post] {
+        posts.filter { Calendar.current.isDateInToday($0.createdAt) }
+    }
+
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
                 Group {
-                    if posts.isEmpty {
+                    if todayPosts.isEmpty {
                         ContentUnavailableView(
-                            strings.emptyTitle,
+                            strings.todayEmptyTitle,
                             systemImage: "book.closed",
-                            description: Text(strings.emptyDescription)
+                            description: Text(strings.todayEmptyDescription)
                         )
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(AppTheme.background)
                     } else {
                         List {
-                            ForEach(posts, id: \.id) { post in
+                            ForEach(todayPosts, id: \.id) { post in
                                 NavigationLink {
                                     PostDetailView(post: post, strings: strings)
                                 } label: {
