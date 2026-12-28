@@ -27,15 +27,34 @@ enum AppTheme {
 
 
 struct ContentView: View {
+    @AppStorage("appLanguage") private var appLanguage = AppLanguage.system.rawValue
+    @AppStorage("hasOnboarded") private var hasOnboarded = false
+    @State private var showingSplash = true
+
+    private var strings: Strings { Strings(langRaw: appLanguage) }
+
     var body: some View {
-        TabView {
-            TimelineView()
-                .tabItem { Label("时间线", systemImage: "list.bullet") }
-            CalendarView()
-                .tabItem { Label("日历", systemImage: "calendar") }
-            MemoriesView()
-                .tabItem { Label("回忆", systemImage: "sparkles") }
+        ZStack {
+            if hasOnboarded {
+                TimelineView(strings: strings)
+            } else {
+                OnboardingView(strings: strings)
+            }
+
+            if showingSplash {
+                SplashView(strings: strings)
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
         }
         .tint(AppTheme.green)
+        .environment(\.locale, strings.locale)
+        .task {
+            // 过渡页停约 1.8 秒后淡出
+            try? await Task.sleep(nanoseconds: 1_800_000_000)
+            withAnimation(.easeOut(duration: 0.6)) {
+                showingSplash = false
+            }
+        }
     }
 }
