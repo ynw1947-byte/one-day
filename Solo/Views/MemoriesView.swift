@@ -5,6 +5,7 @@ import SwiftData
 // 1. "那年今天" —— 往年同一天你发过什么
 // 2. "你的世界在变大" —— 今年 vs 去年，照片里平均出现了几个人
 struct MemoriesView: View {
+    let strings: Strings
     @Query(sort: \Post.createdAt, order: .reverse) private var posts: [Post]
     private var calendar: Calendar { Calendar.current }
 
@@ -34,14 +35,14 @@ struct MemoriesView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     let thisYear = calendar.component(.year, from: Date())
                     if let avg = avgFaces(year: thisYear) {
                         statCard(
-                            title: "你的世界",
-                            value: String(format: "今年照片里平均每张 %.1f 个人", avg)
+                            title: strings.yourWorld,
+                            value: strings.avgFacesThisYear(avg)
                         )
                     }
                     if let avg = avgFaces(year: thisYear),
@@ -49,29 +50,29 @@ struct MemoriesView: View {
                         let diff = avg - lastAvg
                         if diff > 0.05 {
                             statCard(
-                                title: "在变大",
-                                value: String(format: "比去年多了 %.1f 个人 / 张", diff)
+                                title: strings.growing,
+                                value: strings.avgFacesDiff(diff)
                             )
                         }
                     }
 
-                    Text("那年今天")
+                    Text(strings.onThisDay)
                         .font(AppTheme.font(22, .semibold))
                         .foregroundStyle(AppTheme.green)
 
                     if onThisDay.isEmpty {
-                        Text("往年的今天还没有记录。好好生活，明年这里会有惊喜。")
+                        Text(strings.onThisDayEmpty)
                             .font(AppTheme.font(15, .medium))
                             .foregroundStyle(AppTheme.gray)
                     } else {
                         ForEach(onThisDay, id: \.yearsAgo) { group in
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("\(group.yearsAgo) 年前")
+                                Text(strings.yearsAgo(group.yearsAgo))
                                     .font(AppTheme.font(17, .semibold))
                                     .foregroundStyle(AppTheme.gray)
                                 ForEach(group.posts, id: \.id) { post in
                                     NavigationLink {
-                                        PostDetailView(post: post)
+                                        PostDetailView(post: post, strings: strings)
                                     } label: {
                                         PostCard(post: post)
                                     }
@@ -83,7 +84,6 @@ struct MemoriesView: View {
                 .padding()
             }
             .background(AppTheme.background)
-            .navigationTitle("回忆")
         }
     }
 
