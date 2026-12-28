@@ -46,6 +46,11 @@ struct Strings {
         t("点底部 + 写下你的第一条日常",
           "Tap + at the bottom to write your first entry")
     }
+    var todayEmptyTitle: String { t("今天还没有记录", "Nothing yet today") }
+    var todayEmptyDescription: String {
+        t("点底部 +，记下今天的一日。以前的日子在「我的一日」日历里。",
+          "Tap + below to record today. Past days live in the calendar under My One Day.")
+    }
     var newEntry: String { t("新记录", "New Entry") }
     var cancel: String { t("取消", "Cancel") }
     var publish: String { t("发布", "Post") }
