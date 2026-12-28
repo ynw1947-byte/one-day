@@ -40,18 +40,24 @@ struct SplashView: View {
     var body: some View {
         ZStack {
             AppTheme.background.ignoresSafeArea()
-            if strings.isChinese {
-                // 右列先读：无论今天过得如何， / 左列：都只是一日而已。
-                HStack(alignment: .top, spacing: 36) {
-                    verticalColumn("都只是一日而已。")
-                    verticalColumn("无论今天过得如何，")
+            VStack(spacing: 40) {
+                Image("LogoMark")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 90, height: 90)
+                if strings.isChinese {
+                    // 右列先读：无论今天过得如何， / 左列：都只是一日而已。
+                    HStack(alignment: .top, spacing: 36) {
+                        verticalColumn("都只是一日而已。")
+                        verticalColumn("无论今天过得如何，")
+                    }
+                } else {
+                    Text(strings.splashQuote)
+                        .font(AppTheme.font(22, .medium))
+                        .foregroundStyle(AppTheme.green)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 40)
                 }
-            } else {
-                Text(strings.splashQuote)
-                    .font(AppTheme.font(22, .medium))
-                    .foregroundStyle(AppTheme.green)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 40)
             }
         }
     }
@@ -83,6 +89,10 @@ struct OnboardingView: View {
             AppTheme.background.ignoresSafeArea()
             VStack(spacing: 24) {
                 Spacer()
+                Image("LogoMark")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 90, height: 90)
                 Text(strings.welcomeTitle)
                     .font(AppTheme.font(30, .semibold))
                     .foregroundStyle(AppTheme.green)
