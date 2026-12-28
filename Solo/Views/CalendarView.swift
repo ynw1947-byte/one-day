@@ -3,6 +3,7 @@ import SwiftData
 
 // 日历：哪一天发过什么一目了然，有记录的日子下面有个小圆点
 struct CalendarView: View {
+    let strings: Strings
     @Query(sort: \Post.createdAt) private var posts: [Post]
     @State private var monthOffset = 0
     @State private var selectedDay: Date? = nil
@@ -35,7 +36,7 @@ struct CalendarView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             VStack(spacing: 0) {
                 HStack {
                     Button { monthOffset -= 1 } label: {
@@ -54,7 +55,7 @@ struct CalendarView: View {
 
                 let columns = Array(repeating: GridItem(.flexible()), count: 7)
                 LazyVGrid(columns: columns, spacing: 10) {
-                    ForEach(["日", "一", "二", "三", "四", "五", "六"], id: \.self) { w in
+                    ForEach(strings.weekdaySymbols, id: \.self) { w in
                         Text(w).font(AppTheme.font(12, .medium)).foregroundStyle(AppTheme.gray)
                     }
                     ForEach(Array(daysInGrid.enumerated()), id: \.offset) { _, day in
@@ -92,7 +93,7 @@ struct CalendarView: View {
                     List {
                         ForEach(postsOnSelectedDay, id: \.id) { post in
                             NavigationLink {
-                                PostDetailView(post: post)
+                                PostDetailView(post: post, strings: strings)
                             } label: {
                                 PostCard(post: post)
                             }
@@ -105,14 +106,13 @@ struct CalendarView: View {
                     .background(AppTheme.background)
                 } else {
                     Spacer()
-                    Text("点某一天，看那天的记录")
+                    Text(strings.tapDayHint)
                         .foregroundStyle(AppTheme.gray)
                         .font(.subheadline)
                     Spacer()
                 }
             }
             .background(AppTheme.background)
-            .navigationTitle("日历")
         }
     }
 }
