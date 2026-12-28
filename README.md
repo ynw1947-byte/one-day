@@ -55,13 +55,13 @@ There is deliberately no server. A private diary should not need one, and local-
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/splash.png" width="240" alt="One Day splash screen — However today went, it was just one day.">
-  <img src="screenshots/calendar.png" width="240" alt="My One Day — calendar view with Memories tab">
-  <img src="screenshots/memories.png" width="240" alt="Memories — On This Day and your world in numbers">
-  <!-- More screenshots to be added in this row: home, compose. -->
+  <img src="screenshots/splash.png" width="200" alt="One Day splash screen — However today went, it was just one day.">
+  <img src="screenshots/home.png" width="200" alt="Home — today only, book-page cards with text left and photo right">
+  <img src="screenshots/calendar.png" width="200" alt="My One Day — calendar view with Memories tab">
+  <img src="screenshots/memories.png" width="200" alt="Memories — On This Day and your world in numbers">
 </p>
 
-<p align="center"><em>Left: every launch begins with the same sentence — tap to enter. Centre: “My One Day”, where past days live in the calendar. Right: Memories — “On This Day” and a quiet look at your world in numbers.</em></p>
+<p align="center"><em>Every launch begins with the same sentence — tap to enter. Home holds today only, in book-page cards (text left, photo right). Past days live in “My One Day”: the calendar, and Memories with “On This Day”.</em></p>
 
 ## Project structure
 
@@ -104,7 +104,7 @@ one-day/
 Roadmap:
 
 - App Store submission (in progress — developer account, listing materials, screenshots)
-- More screenshots in this README (home, compose)
+- More screenshots in this README (compose)
 - v2 UI direction: integrating my original character **Jujube** into empty states, onboarding, and the app icon
 
 ## Author
