@@ -13,7 +13,7 @@ struct PostCard: View {
             if !post.text.isEmpty {
                 Text(post.text)
                     .font(AppTheme.font(16, .medium))
-                    .foregroundStyle(AppTheme.green)
+                    .foregroundStyle(AppTheme.black)
                     .lineLimit(4)
             }
 
