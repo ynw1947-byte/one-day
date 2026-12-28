@@ -54,16 +54,12 @@ There is deliberately no server. A private diary should not need one, and local-
 
 ## Screenshots
 
-<!-- Screenshots to be added in screenshots/ (English UI): splash, home, compose, calendar, memories.
-     Example once added:
-     <p align="center">
-       <img src="screenshots/splash.png" width="200">
-       <img src="screenshots/home.png" width="200">
-       <img src="screenshots/calendar.png" width="200">
-     </p>
--->
+<p align="center">
+  <img src="screenshots/splash.png" width="260" alt="One Day splash screen — However today went, it was just one day.">
+  <!-- More screenshots to be added in this row: home, compose, calendar, memories. -->
+</p>
 
-*Screenshots coming soon.*
+<p align="center"><em>The splash screen: every launch begins with the same sentence. Tap to enter.</em></p>
 
 ## Project structure
 
@@ -106,7 +102,7 @@ one-day/
 Roadmap:
 
 - App Store submission (in progress — developer account, listing materials, screenshots)
-- Screenshots in this README
+- More screenshots in this README (home, compose, calendar, memories)
 - v2 UI direction: integrating my original character **Jujube** into empty states, onboarding, and the app icon
 
 ## Author
