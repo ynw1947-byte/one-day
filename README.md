@@ -56,10 +56,11 @@ There is deliberately no server. A private diary should not need one, and local-
 
 <p align="center">
   <img src="screenshots/splash.png" width="260" alt="One Day splash screen — However today went, it was just one day.">
-  <!-- More screenshots to be added in this row: home, compose, calendar, memories. -->
+  <img src="screenshots/calendar.png" width="260" alt="My One Day — calendar view with Memories tab">
+  <!-- More screenshots to be added in this row: home, compose, memories. -->
 </p>
 
-<p align="center"><em>The splash screen: every launch begins with the same sentence. Tap to enter.</em></p>
+<p align="center"><em>Left: every launch begins with the same sentence — tap to enter. Right: “My One Day”, where past days live in the calendar, next to Memories.</em></p>
 
 ## Project structure
 
