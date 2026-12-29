@@ -37,6 +37,7 @@ The app is built around a single idea: **seeing your own life**. Everything in t
 - **Edit and delete** entries
 - **First-launch onboarding** — avatar and nickname, stored locally; no account
 - **Bilingual UI （中文 / English)** — follows the system language by default, with a manual switch in Settings; the app name itself localises （一日 / One Day)
+- **Font switching** — pick your journal's typeface in Settings: PingFang （苹方， default), Songti （宋体， serif), Kaiti （楷体） or Yuanti （圆体， rounded), all built into iOS; the whole UI, splash quote included, changes instantly
 - **Fully local** — no backend, no account, no feed, nothing leaves the device
 
 ## Tech stack
