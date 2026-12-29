@@ -208,6 +208,7 @@ struct ProfileSettingsView: View {
     let strings: Strings
     @AppStorage("nickname") private var nickname = ""
     @AppStorage("appLanguage") private var appLanguage = AppLanguage.system.rawValue
+    @AppStorage("appFont") private var appFont = AppFontChoice.pingfang.rawValue
     @Query(sort: \Post.createdAt) private var posts: [Post]
 
     @State private var pickerItem: PhotosPickerItem? = nil
@@ -250,6 +251,29 @@ struct ProfileSettingsView: View {
                     Text("English").tag(AppLanguage.en.rawValue)
                 }
                 .pickerStyle(.segmented)
+            }
+
+            Section(strings.font) {
+                ForEach(AppFontChoice.allCases, id: \.rawValue) { choice in
+                    Button {
+                        appFont = choice.rawValue
+                    } label: {
+                        HStack {
+                            // 每个选项用它自己的字体预览
+                            Text(choice.displayName(isChinese: strings.isChinese))
+                                .font(AppTheme.font(choice, size: 17, weight: .medium))
+                                .foregroundStyle(AppTheme.black)
+                            Spacer()
+                            Text(strings.isChinese ? "一日" : "One Day")
+                                .font(AppTheme.font(choice, size: 15, weight: .regular))
+                                .foregroundStyle(AppTheme.gray)
+                            if appFont == choice.rawValue {
+                                Image(systemName: "checkmark")
+                                    .foregroundStyle(AppTheme.green)
+                            }
+                        }
+                    }
+                }
             }
 
             Section {
