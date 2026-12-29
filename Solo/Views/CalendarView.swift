@@ -67,7 +67,7 @@ struct CalendarView: View {
                             } label: {
                                 VStack(spacing: 3) {
                                     Text("\(num)")
-                                        .font(.body)
+                                        .font(AppTheme.font(17, .medium))
                                         .foregroundStyle(isToday ? .white : AppTheme.green)
                                         .frame(width: 36, height: 36)
                                         .background(isToday ? AppTheme.green : Color.clear)
@@ -108,7 +108,7 @@ struct CalendarView: View {
                     Spacer()
                     Text(strings.tapDayHint)
                         .foregroundStyle(AppTheme.gray)
-                        .font(.subheadline)
+                        .font(AppTheme.font(15, .medium))
                     Spacer()
                 }
             }
