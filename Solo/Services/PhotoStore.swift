@@ -4,7 +4,11 @@ import UIKit
 // 发布时从系统相册复制一份进来，之后删掉相册原图也不影响帖子。
 enum PhotoStore {
     private static var directory: URL {
+        #if DEMO
+        let docs = FileManager.default.temporaryDirectory
+        #else
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        #endif
         let dir = docs.appendingPathComponent("PostImages", isDirectory: true)
         if !FileManager.default.fileExists(atPath: dir.path) {
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

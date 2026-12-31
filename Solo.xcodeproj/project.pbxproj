@@ -23,6 +23,22 @@
 		DD2B3C4D5E6F708192A3B4C5D /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */; };
 		DE2B3C4D5E6F708192A3B4C5D /* AppExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */; };
 		DF2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = CD2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings */; };
+		7FFC111918B204C719E4984F /* DemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D945942AA26A61BE18C3E2 /* DemoApp.swift */; };
+		4FE2F48F1DC0A3ECA5E84EE5 /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2B3C4D5E6F708192A3B4C5D /* Post.swift */; };
+		41078A8E3CA7DE48852BBA70 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD2B3C4D5E6F708192A3B4C5D /* PhotoStore.swift */; };
+		3D68F1AFE092AA7684198560 /* FaceCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE2B3C4D5E6F708192A3B4C5D /* FaceCounter.swift */; };
+		75DE6A8641AD0B715EE5A352 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2B3C4D5E6F708192A3B4C5D /* ContentView.swift */; };
+		C7A7FA103F14B7A4D28A8FC8 /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2B3C4D5E6F708192A3B4C5D /* TimelineView.swift */; };
+		8B8571D861C9A61AFE47D4AD /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2B3C4D5E6F708192A3B4C5D /* ComposeView.swift */; };
+		54B868D8C894A5DA82E30D2B /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2B3C4D5E6F708192A3B4C5D /* PostDetailView.swift */; };
+		6FCA82C507391507BD6CAB3D /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2B3C4D5E6F708192A3B4C5D /* CalendarView.swift */; };
+		35D9EBA1596C2ACD482FC1FD /* MemoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift */; };
+		4BDB2DDD34F6CB9F443D89E2 /* PostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2B3C4D5E6F708192A3B4C5D /* PostCard.swift */; };
+		1780E8BB0C525FA3478E8FB7 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */; };
+		CD3BC60B7F771B5AC82CA011 /* AppExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */; };
+		CC22CD38602D336F68670F52 /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = BA785AAE009F41428F0198BA /* Fonts */; };
+		2F0DAC47EA2903A891730AF9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA2B3C4D5E6F708192A3B4C5D /* Assets.xcassets */; };
+		BB362A46A483F3F8C993EC45 = {isa = PBXBuildFile; fileRef = 2E58E0C1EA673CD22BD3A55A; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,10 +60,20 @@
 		CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppExtras.swift; sourceTree = "<group>"; };
 		CE2B3C4D5E6F708192A3B4C5D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		CF2B3C4D5E6F708192A3B4C5D /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		06D945942AA26A61BE18C3E2 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Demo/DemoApp.swift"; sourceTree = "<group>"; };
+		2E58E0C1EA673CD22BD3A55A = {isa = PBXFileReference; lastKnownFileType = folder; path = "Demo/Photos"; sourceTree = "<group>"; };
+		801C34269F74ED383FC97DE3 /* OneDayDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OneDayDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		E32B3C4D5E6F708192A3B4C5D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04CF543B0B92601F0116CC36 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -61,6 +87,8 @@
 			isa = PBXGroup;
 			children = (
 				3A2B3C4D5E6F708192A3B4C5D /* Solo */,
+				06D945942AA26A61BE18C3E2,
+				2E58E0C1EA673CD22BD3A55A,
 				4A2B3C4D5E6F708192A3B4C5D /* Products */,
 				5A2B3C4D5E6F708192A3B4C5D /* Frameworks */,
 			);
@@ -84,6 +112,7 @@
 			isa = PBXGroup;
 			children = (
 				AA2B3C4D5E6F708192A3B4C5D /* Solo.app */,
+				801C34269F74ED383FC97DE3 /* OneDayDemo.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -158,6 +187,25 @@
 			productReference = AA2B3C4D5E6F708192A3B4C5D /* Solo.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7AB9D5B8B437BA0CDB23A197 /* OneDayDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 999D0CD62B8EA4C8CC007FA6 /* Build configuration list for PBXNativeTarget "OneDayDemo" */;
+			buildPhases = (
+				04CF543B0B92601F0116CC36 /* Frameworks */,
+				07460DF10583E94E946FBACC /* Sources */,
+				16D509A7146781EC37FE7FBA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OneDayDemo;
+			packageProductDependencies = (
+			);
+			productName = OneDayDemo;
+			productReference = 801C34269F74ED383FC97DE3 /* OneDayDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -188,6 +236,7 @@
 			projectRoot = "";
 			targets = (
 				2A2B3C4D5E6F708192A3B4C5D /* Solo */,
+				7AB9D5B8B437BA0CDB23A197 /* OneDayDemo */,
 			);
 		};
 /* End PBXProject section */
@@ -200,6 +249,16 @@
 				DEA422B5009F41428F0198BC /* Fonts in Resources */,
 				DC2B3C4D5E6F708192A3B4C5D /* Assets.xcassets in Resources */,
 				DF2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		16D509A7146781EC37FE7FBA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB362A46A483F3F8C993EC45,
+				CC22CD38602D336F68670F52 /* Fonts in Resources */,
+				2F0DAC47EA2903A891730AF9 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -223,6 +282,26 @@
 				DB2B3C4D5E6F708192A3B4C5D /* PostCard.swift in Sources */,
 				DD2B3C4D5E6F708192A3B4C5D /* AppSettings.swift in Sources */,
 				DE2B3C4D5E6F708192A3B4C5D /* AppExtras.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		07460DF10583E94E946FBACC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7FFC111918B204C719E4984F /* DemoApp.swift in Sources */,
+				4FE2F48F1DC0A3ECA5E84EE5 /* Post.swift in Sources */,
+				41078A8E3CA7DE48852BBA70 /* PhotoStore.swift in Sources */,
+				3D68F1AFE092AA7684198560 /* FaceCounter.swift in Sources */,
+				75DE6A8641AD0B715EE5A352 /* ContentView.swift in Sources */,
+				C7A7FA103F14B7A4D28A8FC8 /* TimelineView.swift in Sources */,
+				8B8571D861C9A61AFE47D4AD /* ComposeView.swift in Sources */,
+				54B868D8C894A5DA82E30D2B /* PostDetailView.swift in Sources */,
+				6FCA82C507391507BD6CAB3D /* CalendarView.swift in Sources */,
+				35D9EBA1596C2ACD482FC1FD /* MemoriesView.swift in Sources */,
+				4BDB2DDD34F6CB9F443D89E2 /* PostCard.swift in Sources */,
+				1780E8BB0C525FA3478E8FB7 /* AppSettings.swift in Sources */,
+				CD3BC60B7F771B5AC82CA011 /* AppExtras.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -345,6 +424,62 @@
 			};
 			name = Release;
 		};
+		B5CBD3434BD596109A8781B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Solo/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "One Day Demo";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.solo.journal.demo;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEMO";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D2B73763A81514EAEB702218 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Solo/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "One Day Demo";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.solo.journal.demo;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEMO";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -362,6 +497,15 @@
 			buildConfigurations = (
 				F52B3C4D5E6F708192A3B4C5D /* Debug */,
 				F62B3C4D5E6F708192A3B4C5D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		999D0CD62B8EA4C8CC007FA6 /* Build configuration list for PBXNativeTarget "OneDayDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B5CBD3434BD596109A8781B5 /* Debug */,
+				D2B73763A81514EAEB702218 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
