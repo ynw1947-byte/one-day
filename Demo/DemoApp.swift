@@ -120,8 +120,16 @@ final class DemoSunlight {
         intensity = UserDefaults.standard.object(forKey: "demoSunlight") as? Double ?? 50
     }
 
-    private var green: Int { Int((236 - 16 * intensity / 100).rounded()) }
-    private var blue: Int { Int((214 - 40 * intensity / 100).rounded()) }
+    // 奶油 #FFECD6 → 默认 #FFE4C2 → 暖橙 #FFE5A6
+    private func channel(_ start: Double, _ middle: Double, _ end: Double) -> Int {
+        let value = intensity <= 50
+            ? start + (middle - start) * intensity / 50
+            : middle + (end - middle) * (intensity - 50) / 50
+        return Int(value.rounded())
+    }
+
+    private var green: Int { channel(236, 228, 229) }
+    private var blue: Int { channel(214, 194, 166) }
     var color: Color { Color(red: 1, green: Double(green) / 255, blue: Double(blue) / 255) }
     var hex: String { String(format: "#FF%02X%02X", green, blue) }
 }
