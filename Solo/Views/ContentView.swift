@@ -5,8 +5,7 @@ import SwiftUI
 // 苹方由系统提供，其余字体随应用打包。
 enum AppTheme {
     #if DEMO
-    /// 暖奶油色 #FFECD6，仅用于演示版对比。
-    static let background = Color(red: 1, green: 236.0 / 255, blue: 214.0 / 255)
+    static var background: Color { DemoSunlight.shared.color }
     #else
     static let background = Color(red: 1.00, green: 0.87, blue: 0.70)
     #endif

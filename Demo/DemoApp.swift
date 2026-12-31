@@ -106,3 +106,49 @@ enum DemoLandmarks {
         }
     }
 }
+
+// Demo only. SwiftUI observes the intensity wherever AppTheme.background is read.
+@Observable
+final class DemoSunlight {
+    static let shared = DemoSunlight()
+    private let key = "demoSunlight"
+    var intensity: Double {
+        didSet { UserDefaults.standard.set(intensity, forKey: key) }
+    }
+
+    private init() {
+        intensity = UserDefaults.standard.object(forKey: "demoSunlight") as? Double ?? 50
+    }
+
+    private var green: Int { Int((236 - 16 * intensity / 100).rounded()) }
+    private var blue: Int { Int((214 - 40 * intensity / 100).rounded()) }
+    var color: Color { Color(red: 1, green: Double(green) / 255, blue: Double(blue) / 255) }
+    var hex: String { String(format: "#FF%02X%02X", green, blue) }
+}
+
+struct SunlightControl: View {
+    let chinese: Bool
+    @Bindable private var sunlight = DemoSunlight.shared
+
+    var body: some View {
+        Section(chinese ? "背景阳光感 · 仅演示版" : "Sunlight · Demo only") {
+            VStack(spacing: 12) {
+                HStack {
+                    Text(sunlight.hex).monospacedDigit().textSelection(.enabled)
+                    Spacer()
+                    Button(chinese ? "恢复默认" : "Reset") { sunlight.intensity = 50 }
+                        .buttonStyle(.borderless)
+                }
+                HStack {
+                    Text(chinese ? "奶油" : "Cream")
+                    Slider(value: $sunlight.intensity, in: 0...100, step: 1)
+                        .accessibilityLabel(chinese ? "阳光感" : "Sunlight")
+                    Text(chinese ? "暖橙" : "Orange")
+                }
+            }
+            .foregroundStyle(AppTheme.green)
+            .padding(.vertical, 6)
+            .listRowBackground(sunlight.color)
+        }
+    }
+}
