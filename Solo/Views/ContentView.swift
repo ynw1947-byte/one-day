@@ -55,6 +55,7 @@ struct ContentView: View {
                 OnboardingView(strings: strings)
             }
         }
+        .allowsHitTesting(!showingSplash)
         // 过渡页用 overlay 盖在最上层（含首次 onboarding 之前），每次冷启动都显示
         .overlay {
             if showingSplash {
@@ -62,11 +63,19 @@ struct ContentView: View {
                     dismissSplash()
                 }
                 .transition(.opacity)
+                #if DEMO
+                .task {
+                    do {
+                        try await Task.sleep(for: .seconds(3))
+                    } catch { return }
+                    dismissSplash()
+                }
+                #endif
             }
         }
         .tint(AppTheme.green)
         .environment(\.locale, strings.locale)
-        // 过渡页不自动消失：停留到用户轻触任意处才进入，确保每次打开都看得到那句话
+        // 正式版过渡页不自动消失：停留到用户轻触任意处才进入，确保每次打开都看得到那句话
     }
 
     private func dismissSplash() {
