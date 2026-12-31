@@ -4,8 +4,12 @@ import SwiftUI
 // 字体：设置里可切换（苹方默认 / 宋体 / 楷体 / 圆体，见 AppFontChoice），
 // 苹方由系统提供，其余字体随应用打包。
 enum AppTheme {
-    /// 橙黄色底：#FFDFB2（由淡橙 #FFE9CF 往橙黄靠，2026-12-28）
+    #if DEMO
+    /// 暖奶油色 #FFECD6，仅用于演示版对比。
+    static let background = Color(red: 1, green: 236.0 / 255, blue: 214.0 / 255)
+    #else
     static let background = Color(red: 1.00, green: 0.87, blue: 0.70)
+    #endif
     /// 卡片底：半透明白，放在橙黄底上
     static let card = Color.white.opacity(0.70)
     /// 强调 / 标题：深绿 #2E5A3D
