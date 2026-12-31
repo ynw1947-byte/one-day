@@ -20,11 +20,15 @@ struct TimelineView: View {
             ZStack(alignment: .bottom) {
                 Group {
                     if todayPosts.isEmpty {
-                        ContentUnavailableView(
-                            strings.todayEmptyTitle,
-                            systemImage: "book.closed",
-                            description: Text(strings.todayEmptyDescription)
-                        )
+                        ContentUnavailableView {
+                            Label {
+                                Text(strings.todayEmptyTitle).appFont(21, .semibold)
+                            } icon: {
+                                Image(systemName: "book.closed")
+                            }
+                        } description: {
+                            Text(strings.todayEmptyDescription).appFont(15)
+                        }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(AppTheme.background)
                     } else {

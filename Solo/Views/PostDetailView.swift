@@ -61,6 +61,7 @@ struct PostDetailView: View {
         .sheet(isPresented: $isEditing) {
             NavigationStack {
                 TextEditor(text: $draftText)
+                    .appFont(17, .medium)
                     .padding()
                     .navigationTitle(strings.editText)
                     .navigationBarTitleDisplayMode(.inline)

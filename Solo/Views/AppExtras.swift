@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import PhotosUI
+import UIKit
 
 // MARK: - Avatar
 
@@ -254,6 +255,17 @@ struct ProfileSettingsView: View {
             }
 
             Section(strings.font) {
+                Text(strings.isChinese ? "今天，写下我的一日。" : "Today, I write my story.")
+                    .appFont(22)
+                    .foregroundStyle(AppTheme.green)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 6)
+
+                if UIFont(name: selectedFont.postScriptName, size: 17) == nil {
+                    Text(strings.isChinese ? "字体未加载，正在使用系统字体。" : "Font unavailable. Using the system font.")
+                        .foregroundStyle(.secondary)
+                }
+
                 ForEach(AppFontChoice.allCases, id: \.rawValue) { choice in
                     Button {
                         selectedFont = choice
