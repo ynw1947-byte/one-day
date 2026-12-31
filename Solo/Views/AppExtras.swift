@@ -50,13 +50,13 @@ struct SplashView: View {
                     .scaledToFit()
                     .frame(width: 90, height: 90)
                 if strings.isChinese {
-                    // 右列先读：无论今天过得如何， / 左列：都只是一日而已。
+                    // 右列先读，左列接续
                     HStack(alignment: .top, spacing: 36) {
-                        verticalColumn("都只是一日而已。")
-                        verticalColumn("无论今天过得如何，")
+                        verticalColumn("都只是一日而已")
+                        verticalColumn("无论今天过得如何")
                     }
                 } else {
-                    Text(strings.splashQuote)
+                    Text(strings.splashQuote.filter { !$0.isPunctuation })
                         .appFont(22, .medium)
                         .foregroundStyle(AppTheme.green)
                         .multilineTextAlignment(.center)
@@ -255,12 +255,6 @@ struct ProfileSettingsView: View {
             }
 
             Section(strings.font) {
-                Text(strings.isChinese ? "今天，写下我的一日。" : "Today, I write my story.")
-                    .appFont(22)
-                    .foregroundStyle(AppTheme.green)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, 6)
-
                 if UIFont(name: selectedFont.postScriptName, size: 17) == nil {
                     Text(strings.isChinese ? "字体未加载，正在使用系统字体。" : "Font unavailable. Using the system font.")
                         .foregroundStyle(.secondary)
