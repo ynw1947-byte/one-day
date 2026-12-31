@@ -16,12 +16,12 @@ struct PostDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(post.createdAt, format: .dateTime.year().month().day().weekday().hour().minute())
-                    .font(AppTheme.font(15, .medium))
+                    .appFont(15, .medium)
                     .foregroundStyle(AppTheme.gray)
 
                 if !post.text.isEmpty {
                     Text(post.text)
-                        .font(AppTheme.font(17, .medium))
+                        .appFont(17, .medium)
                         .foregroundStyle(AppTheme.green)
                 }
 
@@ -36,7 +36,7 @@ struct PostDetailView: View {
 
                 if post.faceCount > 0 {
                     Label(strings.facesInPhotos(post.faceCount), systemImage: "person.2")
-                        .font(AppTheme.font(12, .medium))
+                        .appFont(12, .medium)
                         .foregroundStyle(AppTheme.gray)
                 }
             }

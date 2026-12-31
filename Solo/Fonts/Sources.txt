@@ -1,0 +1,14 @@
+NotoSerifSC-Regular.otf © 2017-2024 Adobe (http://www.adobe.com/).
+https://github.com/notofonts/noto-cjk/tree/main/Serif/SubsetOTF/SC
+See NotoSerif-OFL.txt.
+
+OneDayKai-Regular.ttf is a renamed subset of LXGW WenKai Lite 1.530.
+https://github.com/lxgw/LxgwWenKai-Lite/releases/tag/v1.530
+See WenKai-OFL.txt.
+
+OneDayRound-Regular.ttf is a renamed subset of Resource Han Rounded CN 0.990.
+https://github.com/CyanoHao/Resource-Han-Rounded/releases/tag/v0.990
+See Rounded-OFL.txt.
+
+Both subsets retain available GB2312 and Big5 characters, code points below
+U+3400 and U+FF00 through U+FFEF. The font outlines are unchanged.

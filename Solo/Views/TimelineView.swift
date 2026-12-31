@@ -71,7 +71,7 @@ struct TimelineView: View {
                     } label: {
                         HStack(spacing: 4) {
                             Text(strings.myOneDay)
-                                .font(AppTheme.font(22, .semibold))
+                                .appFont(22, .semibold)
                                 .foregroundStyle(AppTheme.green)
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 13, weight: .semibold))
@@ -85,7 +85,7 @@ struct TimelineView: View {
                     } label: {
                         HStack(spacing: 8) {
                             Text(nickname.isEmpty ? strings.defaultNickname : nickname)
-                                .font(AppTheme.font(15, .medium))
+                                .appFont(15, .medium)
                                 .foregroundStyle(AppTheme.green)
                                 .lineLimit(1)
                             AvatarView(size: 34)

@@ -17,7 +17,7 @@ struct PostCard: View {
                 photoPage
                     .overlay(alignment: .bottomLeading) {
                         Text(post.createdAt, format: .dateTime.month().day().hour().minute())
-                            .font(AppTheme.font(12, .medium))
+                            .appFont(12, .medium)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
@@ -69,13 +69,13 @@ struct PostCard: View {
     private var textPage: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(post.createdAt, format: .dateTime.year().month().day().hour().minute())
-                .font(AppTheme.font(12, .medium))
+                .appFont(12, .medium)
                 .foregroundStyle(AppTheme.gray)
                 .lineLimit(1)
 
             if !post.text.isEmpty {
                 Text(post.text)
-                    .font(AppTheme.font(16, .medium))
+                    .appFont(16, .medium)
                     .foregroundStyle(AppTheme.black)
                     .lineLimit(6)
                     .truncationMode(.tail)
@@ -103,7 +103,7 @@ struct PostCard: View {
 
                 if post.photoFilenames.count > 1 {
                     Text("+\(post.photoFilenames.count - 1)")
-                        .font(AppTheme.font(12, .semibold))
+                        .appFont(12, .semibold)
                         .foregroundStyle(.white)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)

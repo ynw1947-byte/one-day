@@ -57,18 +57,18 @@ struct MemoriesView: View {
                     }
 
                     Text(strings.onThisDay)
-                        .font(AppTheme.font(22, .semibold))
+                        .appFont(22, .semibold)
                         .foregroundStyle(AppTheme.green)
 
                     if onThisDay.isEmpty {
                         Text(strings.onThisDayEmpty)
-                            .font(AppTheme.font(15, .medium))
+                            .appFont(15, .medium)
                             .foregroundStyle(AppTheme.gray)
                     } else {
                         ForEach(onThisDay, id: \.yearsAgo) { group in
                             VStack(alignment: .leading, spacing: 8) {
                                 Text(strings.yearsAgo(group.yearsAgo))
-                                    .font(AppTheme.font(17, .semibold))
+                                    .appFont(17, .semibold)
                                     .foregroundStyle(AppTheme.gray)
                                 ForEach(group.posts, id: \.id) { post in
                                     NavigationLink {
@@ -90,10 +90,10 @@ struct MemoriesView: View {
     private func statCard(title: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(AppTheme.font(12, .medium))
+                .appFont(12, .medium)
                 .foregroundStyle(AppTheme.gray)
             Text(value)
-                .font(AppTheme.font(20, .semibold))
+                .appFont(20, .semibold)
                 .foregroundStyle(AppTheme.green)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

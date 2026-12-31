@@ -44,7 +44,7 @@ struct CalendarView: View {
                     }
                     Spacer()
                     Text(visibleMonth, format: .dateTime.year().month())
-                        .font(AppTheme.font(17, .semibold))
+                        .appFont(17, .semibold)
                         .foregroundStyle(AppTheme.green)
                     Spacer()
                     Button { monthOffset += 1 } label: {
@@ -56,7 +56,7 @@ struct CalendarView: View {
                 let columns = Array(repeating: GridItem(.flexible()), count: 7)
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(strings.weekdaySymbols, id: \.self) { w in
-                        Text(w).font(AppTheme.font(12, .medium)).foregroundStyle(AppTheme.gray)
+                        Text(w).appFont(12, .medium).foregroundStyle(AppTheme.gray)
                     }
                     ForEach(Array(daysInGrid.enumerated()), id: \.offset) { _, day in
                         if let day {
@@ -67,7 +67,7 @@ struct CalendarView: View {
                             } label: {
                                 VStack(spacing: 3) {
                                     Text("\(num)")
-                                        .font(AppTheme.font(17, .medium))
+                                        .appFont(17, .medium)
                                         .foregroundStyle(isToday ? .white : AppTheme.green)
                                         .frame(width: 36, height: 36)
                                         .background(isToday ? AppTheme.green : Color.clear)
@@ -87,7 +87,7 @@ struct CalendarView: View {
 
                 if let selectedDay {
                     Text(selectedDay, format: .dateTime.year().month().day().weekday())
-                        .font(AppTheme.font(17, .semibold))
+                        .appFont(17, .semibold)
                         .foregroundStyle(AppTheme.green)
                         .padding(.top, 4)
                     List {
@@ -108,7 +108,7 @@ struct CalendarView: View {
                     Spacer()
                     Text(strings.tapDayHint)
                         .foregroundStyle(AppTheme.gray)
-                        .font(AppTheme.font(15, .medium))
+                        .appFont(15, .medium)
                     Spacer()
                 }
             }

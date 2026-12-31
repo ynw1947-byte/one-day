@@ -2,7 +2,7 @@ import SwiftUI
 
 // 一日 / One Day —— 橙黄底 + 绿 / 灰 / 黑字交替主题（2026-12-28 定版方向）
 // 字体：设置里可切换（苹方默认 / 宋体 / 楷体 / 圆体，见 AppFontChoice），
-// 全部 iOS 自带字体，不嵌字体文件；写 .custom 只是明确指定它。
+// 苹方由系统提供，其余字体随应用打包。
 enum AppTheme {
     /// 橙黄色底：#FFDFB2（由淡橙 #FFE9CF 往橙黄靠，2026-12-28）
     static let background = Color(red: 1.00, green: 0.87, blue: 0.70)
@@ -15,36 +15,37 @@ enum AppTheme {
     /// 正文主文字：近黑 #1A1A1A，与绿 / 灰交替使用
     static let black = Color(red: 0.10, green: 0.10, blue: 0.10)
 
-    /// 当前字体（设置里选的，默认苹方）：标题 semibold、正文 medium/regular。
-    /// 字体名不存在时 Font.custom 自动退回系统字体，不会崩。
-    static func font(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
-        font(AppFontChoice.current, size: size, weight: weight)
-    }
-
-    /// 指定字体的版本 —— 设置页里每个选项用它自己的字体预览
-    static func font(_ choice: AppFontChoice, size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        let name = choice.fontName(
-            weightIsBold: weight == .bold || weight == .semibold,
-            weightIsMedium: weight == .medium
-        )
-        return .custom(name, size: size)
+    static func font(_ choice: AppFontChoice, size: CGFloat, weight: Font.Weight) -> Font {
+        .custom(choice.postScriptName, size: size).weight(weight)
     }
 }
 
+// 让每个使用主题字体的视图直接观察设置，切换时保留导航和编辑状态。
+private struct AppFontModifier: ViewModifier {
+    @AppStorage("appFont") private var choice = AppFontChoice.pingfang
+    let size: CGFloat
+    let weight: Font.Weight
+
+    func body(content: Content) -> some View {
+        content.font(AppTheme.font(choice, size: size, weight: weight))
+    }
+}
+
+extension View {
+    func appFont(_ size: CGFloat, _ weight: Font.Weight = .regular) -> some View {
+        modifier(AppFontModifier(size: size, weight: weight))
+    }
+}
 
 struct ContentView: View {
     @AppStorage("appLanguage") private var appLanguage = AppLanguage.system.rawValue
-    // 观察字体选择：设置里一切换，根视图重新求值，整棵树（含过渡页）立即换字体
-    @AppStorage("appFont") private var appFont = AppFontChoice.pingfang.rawValue
     @AppStorage("hasOnboarded") private var hasOnboarded = false
     @State private var showingSplash = true
 
     private var strings: Strings { Strings(langRaw: appLanguage) }
 
     var body: some View {
-        // 读一下 appFont 建立依赖：字体一切换这里就重跑，AppTheme.font 读到新选择
-        let _ = appFont
-        return ZStack {
+        ZStack {
             if hasOnboarded {
                 TimelineView(strings: strings)
             } else {

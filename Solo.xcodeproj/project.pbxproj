@@ -18,6 +18,7 @@
 		D92B3C4D5E6F708192A3B4C5D /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2B3C4D5E6F708192A3B4C5D /* CalendarView.swift */; };
 		DA2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift */; };
 		DB2B3C4D5E6F708192A3B4C5D /* PostCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2B3C4D5E6F708192A3B4C5D /* PostCard.swift */; };
+		DEA422B5009F41428F0198BC /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = BA785AAE009F41428F0198BA /* Fonts */; };
 		DC2B3C4D5E6F708192A3B4C5D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CA2B3C4D5E6F708192A3B4C5D /* Assets.xcassets */; };
 		DD2B3C4D5E6F708192A3B4C5D /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */; };
 		DE2B3C4D5E6F708192A3B4C5D /* AppExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */; };
@@ -37,6 +38,7 @@
 		BD2B3C4D5E6F708192A3B4C5D /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
 		BE2B3C4D5E6F708192A3B4C5D /* MemoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoriesView.swift; sourceTree = "<group>"; };
 		BF2B3C4D5E6F708192A3B4C5D /* PostCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostCard.swift; sourceTree = "<group>"; };
+		BA785AAE009F41428F0198BA /* Fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fonts; sourceTree = "<group>"; };
 		CA2B3C4D5E6F708192A3B4C5D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		CC2B3C4D5E6F708192A3B4C5D /* AppExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppExtras.swift; sourceTree = "<group>"; };
@@ -71,6 +73,7 @@
 				6A2B3C4D5E6F708192A3B4C5D /* Models */,
 				7A2B3C4D5E6F708192A3B4C5D /* Services */,
 				8A2B3C4D5E6F708192A3B4C5D /* Views */,
+				BA785AAE009F41428F0198BA /* Fonts */,
 				CA2B3C4D5E6F708192A3B4C5D /* Assets.xcassets */,
 				CD2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings */,
 			);
@@ -194,6 +197,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DEA422B5009F41428F0198BC /* Fonts in Resources */,
 				DC2B3C4D5E6F708192A3B4C5D /* Assets.xcassets in Resources */,
 				DF2B3C4D5E6F708192A3B4C5D /* InfoPlist.strings in Resources */,
 			);
@@ -297,6 +301,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Solo/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "一日";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -322,6 +327,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Solo/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "一日";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

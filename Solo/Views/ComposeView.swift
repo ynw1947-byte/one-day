@@ -23,7 +23,7 @@ struct ComposeView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 TextEditor(text: $text)
-                    .font(AppTheme.font(17, .medium))
+                    .appFont(17, .medium)
                     .foregroundStyle(AppTheme.green)
                     .frame(minHeight: 140)
                     .padding(8)

@@ -19,7 +19,7 @@ struct AvatarView: View {
                 ZStack {
                     AppTheme.green
                     Text("一日")
-                        .font(AppTheme.font(size * 0.34, .semibold))
+                        .appFont(size * 0.34, .semibold)
                         .foregroundStyle(AppTheme.background)
                 }
             }
@@ -56,7 +56,7 @@ struct SplashView: View {
                     }
                 } else {
                     Text(strings.splashQuote)
-                        .font(AppTheme.font(22, .medium))
+                        .appFont(22, .medium)
                         .foregroundStyle(AppTheme.green)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 40)
@@ -66,7 +66,7 @@ struct SplashView: View {
             VStack {
                 Spacer()
                 Text(strings.isChinese ? "轻触进入" : "Tap to enter")
-                    .font(AppTheme.font(14, .medium))
+                    .appFont(14, .medium)
                     .foregroundStyle(AppTheme.gray)
                     .padding(.bottom, 48)
             }
@@ -80,7 +80,7 @@ struct SplashView: View {
         VStack(spacing: 12) {
             ForEach(Array(text.enumerated()), id: \.offset) { _, ch in
                 Text(String(ch))
-                    .font(AppTheme.font(28, .semibold))
+                    .appFont(28, .semibold)
                     .foregroundStyle(AppTheme.green)
             }
         }
@@ -108,10 +108,10 @@ struct OnboardingView: View {
                     .scaledToFit()
                     .frame(width: 90, height: 90)
                 Text(strings.welcomeTitle)
-                    .font(AppTheme.font(30, .semibold))
+                    .appFont(30, .semibold)
                     .foregroundStyle(AppTheme.green)
                 Text(strings.welcomeSubtitle)
-                    .font(AppTheme.font(15, .medium))
+                    .appFont(15, .medium)
                     .foregroundStyle(AppTheme.gray)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
@@ -128,13 +128,13 @@ struct OnboardingView: View {
                             AvatarView(size: 110)
                         }
                         Text(strings.chooseAvatar)
-                            .font(AppTheme.font(14, .medium))
+                            .appFont(14, .medium)
                             .foregroundStyle(AppTheme.green)
                     }
                 }
 
                 TextField(strings.nicknamePlaceholder, text: $draftName)
-                    .font(AppTheme.font(17, .medium))
+                    .appFont(17, .medium)
                     .foregroundStyle(AppTheme.green)
                     .multilineTextAlignment(.center)
                     .padding(.vertical, 12)
@@ -151,7 +151,7 @@ struct OnboardingView: View {
                     hasOnboarded = true
                 } label: {
                     Text(strings.start)
-                        .font(AppTheme.font(17, .semibold))
+                        .appFont(17, .semibold)
                         .foregroundStyle(AppTheme.background)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
@@ -208,7 +208,7 @@ struct ProfileSettingsView: View {
     let strings: Strings
     @AppStorage("nickname") private var nickname = ""
     @AppStorage("appLanguage") private var appLanguage = AppLanguage.system.rawValue
-    @AppStorage("appFont") private var appFont = AppFontChoice.pingfang.rawValue
+    @AppStorage("appFont") private var selectedFont = AppFontChoice.pingfang
     @Query(sort: \Post.createdAt) private var posts: [Post]
 
     @State private var pickerItem: PhotosPickerItem? = nil
@@ -229,10 +229,10 @@ struct ProfileSettingsView: View {
                     }
                     VStack(alignment: .leading, spacing: 4) {
                         Text(nickname.isEmpty ? strings.defaultNickname : nickname)
-                            .font(AppTheme.font(20, .semibold))
+                            .appFont(20, .semibold)
                             .foregroundStyle(AppTheme.green)
                         Text("\(strings.entryCount(posts.count)) · \(strings.dayCount(recordedDays))")
-                            .font(AppTheme.font(13, .medium))
+                            .appFont(13, .medium)
                             .foregroundStyle(AppTheme.gray)
                     }
                 }
@@ -241,7 +241,7 @@ struct ProfileSettingsView: View {
 
             Section(strings.nickname) {
                 TextField(strings.nicknamePlaceholder, text: $nickname)
-                    .font(AppTheme.font(16, .medium))
+                    .appFont(16, .medium)
             }
 
             Section(strings.language) {
@@ -256,7 +256,7 @@ struct ProfileSettingsView: View {
             Section(strings.font) {
                 ForEach(AppFontChoice.allCases, id: \.rawValue) { choice in
                     Button {
-                        appFont = choice.rawValue
+                        selectedFont = choice
                     } label: {
                         HStack {
                             // 每个选项用它自己的字体预览
@@ -264,10 +264,10 @@ struct ProfileSettingsView: View {
                                 .font(AppTheme.font(choice, size: 17, weight: .medium))
                                 .foregroundStyle(AppTheme.black)
                             Spacer()
-                            Text(strings.isChinese ? "一日" : "One Day")
+                            Text(strings.isChinese ? "一日的时光" : "One Day")
                                 .font(AppTheme.font(choice, size: 15, weight: .regular))
                                 .foregroundStyle(AppTheme.gray)
-                            if appFont == choice.rawValue {
+                            if selectedFont == choice {
                                 Image(systemName: "checkmark")
                                     .foregroundStyle(AppTheme.green)
                             }
@@ -278,7 +278,7 @@ struct ProfileSettingsView: View {
 
             Section {
                 Text(strings.aboutQuote)
-                    .font(AppTheme.font(14, .medium))
+                    .appFont(14, .medium)
                     .foregroundStyle(AppTheme.gray)
             }
         }

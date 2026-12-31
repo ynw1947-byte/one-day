@@ -134,20 +134,11 @@ struct Strings {
 
 // MARK: - Font
 // 字体：设置里可切换，存 AppStorage("appFont")，默认苹方（保持现有外观）。
-// 全部用 iOS 自带中文字体，不嵌字体文件；英文字符由各字体自带的拉丁字形呈现
-// （宋体/楷体的拉丁字形本身就是衬线风，和海报的宋体感觉一致）。
-// AppTheme.font 读 UserDefaults 取当前选择；ContentView 观察同一 key，
-// 切换时整棵视图树重新求值，立即生效、不用重启。
-
 enum AppFontChoice: String, CaseIterable {
     case pingfang
     case songti
     case kaiti
     case yuanti
-
-    static var current: AppFontChoice {
-        AppFontChoice(rawValue: UserDefaults.standard.string(forKey: "appFont") ?? "") ?? .pingfang
-    }
 
     /// 设置页里显示的名字（中英双语）
     func displayName(isChinese: Bool) -> String {
@@ -159,19 +150,13 @@ enum AppFontChoice: String, CaseIterable {
         }
     }
 
-    /// iOS 自带字体名。semibold/bold 用粗体字重，medium/regular 用常规字重
-    /// （苹方有 Medium，其余字体没有，退回 Regular）。
-    func fontName(weightIsBold: Bool, weightIsMedium: Bool) -> String {
+    // 使用字体文件内部的 PostScript 名。苹方由系统提供。
+    var postScriptName: String {
         switch self {
-        case .pingfang:
-            if weightIsBold { return "PingFangSC-Semibold" }
-            return weightIsMedium ? "PingFangSC-Medium" : "PingFangSC-Regular"
-        case .songti:
-            return weightIsBold ? "STSongti-SC-Bold" : "STSongti-SC-Regular"
-        case .kaiti:
-            return weightIsBold ? "STKaiti-SC-Bold" : "STKaiti-SC-Regular"
-        case .yuanti:
-            return weightIsBold ? "STYuanti-SC-Bold" : "STYuanti-SC-Regular"
+        case .pingfang: return "PingFangSC-Regular"
+        case .songti: return "NotoSerifSC-Regular"
+        case .kaiti: return "OneDayKai-Regular"
+        case .yuanti: return "OneDayRound-Regular"
         }
     }
 }
