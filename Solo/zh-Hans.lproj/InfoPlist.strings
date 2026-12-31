@@ -1,2 +1,3 @@
 CFBundleDisplayName = "一日";
 CFBundleName = "一日";
+"NSPhotoLibraryUsageDescription" = "在本机分析照片，估算本月或今年出现过的不同人数，并与上个月或去年比较。照片不会上传。";

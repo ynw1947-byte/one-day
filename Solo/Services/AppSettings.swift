@@ -68,16 +68,20 @@ struct Strings {
             : ["S", "M", "T", "W", "T", "F", "S"]
     }
     var yourWorld: String { t("你的世界", "Your World") }
-    func avgFacesThisYear(_ avg: Double) -> String {
-        isChinese
-            ? String(format: "今年照片里平均每张 %.1f 个人", avg)
-            : String(format: "%.1f people per photo this year", avg)
+    func peopleTotal(_ count: Int, monthly: Bool) -> String {
+        let period = monthly ? t("这个月", "this month") : t("今年", "this year")
+        if count == 0 { return t("\(period)的照片里未识别到人脸", "No faces detected \(period)") }
+        let noun = count == 1 ? "person" : "people"
+        return t("\(period)的照片里有 \(count) 位不同的人",
+                 "\(count) distinct \(noun) in photos \(period)")
     }
-    var growing: String { t("在变大", "Growing") }
-    func avgFacesDiff(_ diff: Double) -> String {
-        isChinese
-            ? String(format: "比去年多了 %.1f 个人 / 张", diff)
-            : String(format: "%.1f more people per photo than last year", diff)
+    func peopleChange(_ difference: Int, monthly: Bool) -> String {
+        let prior = monthly ? t("上个月", "last month") : t("去年", "last year")
+        if difference == 0 { return t("和\(prior)一样多", "Same number as \(prior)") }
+        let amount = abs(difference)
+        let direction = difference > 0 ? t("多", "more") : t("少", "fewer")
+        let noun = amount == 1 ? "person" : "people"
+        return t("比\(prior)\(direction)了 \(amount) 人", "\(amount) \(direction) \(noun) than \(prior)")
     }
     var onThisDay: String { t("那年今天", "On This Day") }
     var onThisDayEmpty: String {
@@ -101,8 +105,8 @@ struct Strings {
     }
     func facesInPhotos(_ n: Int) -> String {
         isChinese
-            ? "\(n) 个人出现在照片里"
-            : (n == 1 ? "1 person in the photos" : "\(n) people in the photos")
+            ? "检测到 \(n) 张人脸"
+            : (n == 1 ? "1 face detected" : "\(n) faces detected")
     }
 
     // Onboarding

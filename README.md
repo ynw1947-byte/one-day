@@ -33,7 +33,7 @@ The app is built around a single idea: **seeing your own life**. Everything in t
 - **Post** text with up to 9 photos; photos are copied into the app sandbox, so deleting the originals from your photo library does not affect your entries
 - **Home （我的一日）** — today's entries only, book-page cards, avatar + nickname, bottom-centre compose button
 - **Calendar** — see which days you recorded; tap a day to revisit it
-- **Memories** — "On This Day" from past years, plus an on-device Vision face count that visualises a growing circle of people in your photos
+- **Memories** — "On This Day" from past years, plus estimated distinct people per month or year, compared with the previous calendar period
 - **Edit and delete** entries
 - **First-launch onboarding** — avatar and nickname, stored locally; no account
 - **Bilingual UI （中文 / English)** — follows the system language by default, with a manual switch in Settings; the app name itself localises （一日 / One Day)
@@ -46,8 +46,8 @@ The app is built around a single idea: **seeing your own life**. Everything in t
 |---|---|
 | Language / UI | Swift, SwiftUI |
 | Persistence | SwiftData, local-only; photos in the app sandbox |
-| Photos | PhotosUI picker |
-| On-device ML | Vision framework (face counting for Memories) |
+| Photos | PhotosUI picker, optional PhotoKit access for Memories |
+| On-device ML | Vision landmarks and Core ML (SFace) |
 | Localisation | Custom string table with instant switching (system / 中文 / English), localised display name |
 | Platform | iOS 17+ |
 
@@ -111,3 +111,13 @@ Roadmap:
 ## Author
 
 **Younong Wang** — undergraduate at the University of Toronto (Statistics, with minors in Visual Studies and English). One Day is a self-built project: concept, design, and code are my own.
+
+## People in Memories
+
+The default source is journal photos dated by entry. The source menu also offers the system photo library, dated by creation date. Only that option requests read access. Limited access covers just the authorized selection. The scanner skips unavailable photos and does not download iCloud originals. Large libraries can take time to scan. Tap refresh to rescan.
+
+The last three calendar days of each month default to monthly counts, except at year end. Otherwise the default is yearly. The picker overrides this while the view is open. Each comparison uses all photos available in the two calendar periods, so an incomplete current period can have fewer people.
+
+Vision locates faces. A local SFace model compares aligned face crops within each period. Face vectors stay in memory for the scan. No names, Apple Photos people groups or persistent face profiles are used. Results are estimates. Pose, lighting, obstructions, and similar appearances can cause misses, duplicates or incorrect merges.
+
+The bundled Core ML weights derive from [OpenCV Zoo SFace](https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface), under [Apache 2.0](Solo/Services/SFace-LICENSE.txt). See Tools/convert_sface.py for conversion and Tests/PeopleSummaryTests.swift for calendar and grouping tests.

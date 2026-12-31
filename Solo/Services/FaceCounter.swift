@@ -2,7 +2,7 @@ import UIKit
 import Vision
 
 // 本机人脸计数：用 iOS 自带的 Vision 框架，完全离线，不上传任何照片。
-// v1 只做"数有几个人"。跨照片认出"这是同一个人"需要自研模型，放到 v2。
+// 详情页显示检测到的人脸次数。回忆页的跨照片去重由 PeopleScanner 单独完成。
 enum FaceCounter {
     static func count(in image: UIImage) async -> Int {
         guard let cgImage = image.cgImage else { return 0 }

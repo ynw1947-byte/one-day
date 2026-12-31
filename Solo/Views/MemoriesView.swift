@@ -1,16 +1,21 @@
 import SwiftUI
 import SwiftData
+import Photos
 
-// 回忆页：
-// 1. "那年今天" —— 往年同一天你发过什么
-// 2. "你的世界在变大" —— 今年 vs 去年，照片里平均出现了几个人
 struct MemoriesView: View {
     let strings: Strings
     @Query(sort: \Post.createdAt, order: .reverse) private var posts: [Post]
+    @State private var now = Date()
+    @State private var selectedPeriod: PeoplePeriod?
+    @State private var library = false
+    @State private var refresh = 0
+    @State private var counts: [PeopleCount] = []
+    @State private var status = ""
+    @State private var limited = false
+    @Environment(\.scenePhase) private var scenePhase
     private var calendar: Calendar { Calendar.current }
 
     private var onThisDay: [(yearsAgo: Int, posts: [Post])] {
-        let now = Date()
         let md = calendar.dateComponents([.month, .day], from: now)
         let thisYear = calendar.component(.year, from: now)
         let matched = posts.filter {
@@ -25,36 +30,120 @@ struct MemoriesView: View {
             .sorted { $0.yearsAgo < $1.yearsAgo }
     }
 
-    /// 某一年：平均每张照片里有几个人
-    private func avgFaces(year: Int) -> Double? {
-        let yearPosts = posts.filter { calendar.component(.year, from: $0.createdAt) == year }
-        let photos = yearPosts.reduce(0) { $0 + $1.photoCount }
-        guard photos > 0 else { return nil }
-        let faces = yearPosts.reduce(0) { $0 + $1.faceCount }
-        return Double(faces) / Double(photos)
+    private var period: PeoplePeriod {
+        selectedPeriod ?? PeoplePeriod.automatic(on: now, calendar: calendar)
+    }
+
+    private struct Scan: Hashable {
+        let ranges: [DateInterval]
+        let diary: [DiaryPhoto]?
+        let refresh: Int
+    }
+
+    private var scan: Scan {
+        Scan(ranges: period.periods(on: now, calendar: calendar),
+             diary: library ? nil : posts.flatMap { post in
+                 post.photoFilenames.map { DiaryPhoto(date: post.createdAt, filename: $0) }
+             }, refresh: refresh)
+    }
+
+    private func label(_ zh: String, _ en: String) -> String { strings.isChinese ? zh : en }
+
+    @MainActor
+    private func calculate(_ job: Scan) async {
+        counts = []
+        limited = false
+        status = label("正在整理照片…", "Checking photos…")
+        if job.diary == nil {
+            let access = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+            guard !Task.isCancelled else { return }
+            guard access == .authorized || access == .limited else {
+                status = label("没有相册权限。请在系统设置中允许访问照片，或切回一日。",
+                               "Allow Photos access in Settings or switch back to the journal.")
+                return
+            }
+            limited = access == .limited
+        }
+        do {
+            try Task.checkCancellation()
+            let scanner = PeopleScanner()
+            let result = try await scanner.scan(periods: job.ranges, diary: job.diary) { done, total in
+                await MainActor.run {
+                    if !Task.isCancelled { status = "\(done) / \(total)" }
+                }
+            }
+            try Task.checkCancellation()
+            counts = result
+            status = ""
+        } catch {
+            guard !Task.isCancelled else { return }
+            status = label("暂时无法统计，请点刷新重试。", "Count unavailable. Tap refresh to retry.")
+        }
+    }
+
+    @ViewBuilder private var peopleCard: some View {
+        let monthly = period == .month
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(strings.yourWorld).appFont(17, .semibold)
+                Spacer()
+                Menu {
+                    Button(label("一日里的照片", "Journal photos")) { library = false }
+                    Button(label("系统相册", "Photo library")) { library = true }
+                } label: {
+                    Label(library ? label("系统相册", "Photos") : strings.appName,
+                          systemImage: "chevron.down").appFont(14)
+                }
+                Button { refresh += 1 } label: { Image(systemName: "arrow.clockwise") }
+                    .accessibilityLabel(label("重新统计", "Refresh"))
+            }
+            Picker(strings.yourWorld, selection: Binding(get: { period }, set: { selectedPeriod = $0 })) {
+                Text(label("本月", "Month")).tag(PeoplePeriod.month)
+                Text(label("今年", "Year")).tag(PeoplePeriod.year)
+            }
+            .pickerStyle(.segmented)
+            if counts.count == 2 {
+                let current = counts[0]
+                let prior = counts[1]
+                if current.photos > 0 {
+                    Text(strings.peopleTotal(current.people, monthly: monthly)).appFont(20, .semibold)
+                    if let delta = current.difference(from: prior) {
+                        Text(strings.peopleChange(delta, monthly: monthly)).appFont(16, .medium)
+                    } else {
+                        Text(monthly ? label("上个月没有可对比的照片", "No photos to compare last month")
+                                     : label("去年没有可对比的照片", "No photos to compare last year")).appFont(15)
+                    }
+                } else {
+                    Text(monthly ? label("这个月还没有可统计的照片", "No available photos this month")
+                                 : label("今年还没有可统计的照片", "No available photos this year")).appFont(17)
+                }
+                let skipped = current.skipped + prior.skipped
+                if skipped > 0 {
+                    Text(label("有 \(skipped) 张照片无法在本机读取或分析，已跳过。",
+                               "Skipped \(skipped) unavailable photos.")).appFont(13)
+                }
+            } else {
+                Text(status).appFont(15)
+            }
+            if limited {
+                Text(label("仅统计已授权的照片", "Only selected photos are included.")).appFont(13)
+            }
+            Text(label("本机估算 · 同一个人可能被漏算或重复计算",
+                       "On-device estimate. Faces may be missed or counted twice."))
+                .appFont(12).foregroundStyle(AppTheme.gray)
+        }
+        .foregroundStyle(AppTheme.green)
+        .padding()
+        .background(AppTheme.card)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     var body: some View {
-        Group {
+        let job = scan
+        return Group {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    let thisYear = calendar.component(.year, from: Date())
-                    if let avg = avgFaces(year: thisYear) {
-                        statCard(
-                            title: strings.yourWorld,
-                            value: strings.avgFacesThisYear(avg)
-                        )
-                    }
-                    if let avg = avgFaces(year: thisYear),
-                       let lastAvg = avgFaces(year: thisYear - 1) {
-                        let diff = avg - lastAvg
-                        if diff > 0.05 {
-                            statCard(
-                                title: strings.growing,
-                                value: strings.avgFacesDiff(diff)
-                            )
-                        }
-                    }
+                    peopleCard
 
                     Text(strings.onThisDay)
                         .appFont(22, .semibold)
@@ -85,20 +174,16 @@ struct MemoriesView: View {
             }
             .background(AppTheme.background)
         }
-    }
-
-    private func statCard(title: String, value: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .appFont(12, .medium)
-                .foregroundStyle(AppTheme.gray)
-            Text(value)
-                .appFont(20, .semibold)
-                .foregroundStyle(AppTheme.green)
+        .task(id: job) { await calculate(job) }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            now = Date()
+            selectedPeriod = nil
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(AppTheme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            if !calendar.isDateInToday(now) { selectedPeriod = nil }
+            now = Date()
+            if library { refresh += 1 }
+        }
     }
 }
