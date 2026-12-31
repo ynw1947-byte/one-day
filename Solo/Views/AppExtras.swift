@@ -256,10 +256,6 @@ struct ProfileSettingsView: View {
                 .pickerStyle(.segmented)
             }
 
-            #if DEMO
-            SunlightControl(chinese: strings.isChinese)
-            #endif
-
             Section(strings.font) {
                 if UIFont(name: selectedFont.postScriptName, size: 17) == nil {
                     Text(strings.isChinese ? "字体未加载，正在使用系统字体。" : "Font unavailable. Using the system font.")

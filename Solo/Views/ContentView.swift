@@ -1,14 +1,11 @@
 import SwiftUI
 
-// 一日 / One Day —— 橙黄底 + 绿 / 灰 / 黑字交替主题（2026-12-28 定版方向）
+// 一日 / One Day —— 暖杏底 + 绿 / 灰 / 黑字交替主题
 // 字体：设置里可切换（苹方默认 / 宋体 / 楷体 / 圆体，见 AppFontChoice），
 // 苹方由系统提供，其余字体随应用打包。
 enum AppTheme {
-    #if DEMO
-    static var background: Color { DemoSunlight.shared.color }
-    #else
-    static let background = Color(red: 1.00, green: 0.87, blue: 0.70)
-    #endif
+    /// 正式版与演示版共用 #FFE4B5。
+    static let background = Color(.sRGB, red: 1, green: 228.0 / 255, blue: 181.0 / 255)
     /// 卡片底：半透明白，放在橙黄底上
     static let card = Color.white.opacity(0.70)
     /// 强调 / 标题：深绿 #2E5A3D
