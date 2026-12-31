@@ -40,7 +40,9 @@ struct PeopleSummaryTests {
         precondition(none.difference(from: two) == -2)
         precondition(two.difference(from: two) == 0)
         precondition(two.difference(from: PeopleCount()) == nil)
-        precondition(PeopleCount(skipped: 5).difference(from: two) == nil)
+        precondition(PeopleCount(unreadable: 5).difference(from: two) == nil)
+        precondition(PeopleCount(analysisFailed: 18).difference(from: two) == nil)
+        precondition(PeopleCount(unreadable: 3, analysisFailed: 15).skipped == 18)
         print("Calendar, grouping and comparison tests passed")
     }
 }

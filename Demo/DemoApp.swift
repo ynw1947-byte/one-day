@@ -76,14 +76,33 @@ struct DemoApp: App {
                 date = day
             }
             let stamp = calendar.date(bySettingHour: time / 100, minute: time % 100, second: 0, of: date) ?? date
-            let names = try ids.map { id -> String in
-                guard let filename = PhotoStore.save(try photo(id)) else { throw CocoaError(.fileWriteUnknown) }
-                return filename
-            }
+            let names = ids.map { String(format: "day-%02d.jpg", $0) }
             let faces = ids.contains(5) || ids.contains(14) ? 2 : 0
             context.insert(Post(text: zh ? chinese : english, createdAt: stamp,
                                 photoFilenames: names, faceCount: faces))
         }
         try context.save()
+    }
+}
+
+// YuNet eye centers and mouth corners for the bundled images, in pixels from top left.
+// Used only if Simulator Vision fails. SFace still computes descriptors from the image.
+enum DemoLandmarks {
+    static func points(for filename: String, height: CGFloat) -> [[CGPoint]]? {
+        let faces: [[CGFloat]]
+        switch filename {
+        case "day-05.jpg":
+            faces = [[116.92, 102.33, 161.77, 100.33, 122.19, 146.63, 161.37, 145.24],
+                     [250.63, 129.22, 298.14, 123.31, 263.39, 172.70, 303.71, 166.89]]
+        case "day-14.jpg":
+            faces = [[126.76, 163.64, 179.46, 168.15, 123.28, 214.26, 171.62, 218.24],
+                     [230.26, 171.54, 279.92, 163.02, 244.68, 217.15, 290.16, 209.76]]
+        default:
+            guard filename.hasPrefix("day-") else { return nil }
+            return []
+        }
+        return faces.map { row in
+            stride(from: 0, to: 8, by: 2).map { CGPoint(x: row[$0], y: height - row[$0 + 1]) }
+        }
     }
 }

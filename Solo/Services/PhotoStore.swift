@@ -31,6 +31,12 @@ enum PhotoStore {
     }
 
     static func load(filename: String) -> UIImage? {
+        #if DEMO
+        if filename.hasPrefix("day-"),
+           let url = Bundle.main.url(forResource: filename, withExtension: nil, subdirectory: "Photos") {
+            return UIImage(contentsOfFile: url.path)
+        }
+        #endif
         let url = directory.appendingPathComponent(filename)
         guard let data = try? Data(contentsOf: url) else { return nil }
         return UIImage(data: data)

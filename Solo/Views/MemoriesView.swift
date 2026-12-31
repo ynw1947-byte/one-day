@@ -109,18 +109,22 @@ struct MemoriesView: View {
                     Text(strings.peopleTotal(current.people, monthly: monthly)).appFont(20, .semibold)
                     if let delta = current.difference(from: prior) {
                         Text(strings.peopleChange(delta, monthly: monthly)).appFont(16, .medium)
-                    } else {
+                    } else if prior.skipped == 0 {
                         Text(monthly ? label("上个月没有可对比的照片", "No photos to compare last month")
                                      : label("去年没有可对比的照片", "No photos to compare last year")).appFont(15)
                     }
-                } else {
+                } else if current.skipped == 0 {
                     Text(monthly ? label("这个月还没有可统计的照片", "No available photos this month")
                                  : label("今年还没有可统计的照片", "No available photos this year")).appFont(17)
                 }
-                let skipped = current.skipped + prior.skipped
-                if skipped > 0 {
-                    Text(label("有 \(skipped) 张照片无法在本机读取或分析，已跳过。",
-                               "Skipped \(skipped) unavailable photos.")).appFont(13)
+                let unreadable = current.unreadable + prior.unreadable
+                let failed = current.analysisFailed + prior.analysisFailed
+                if unreadable > 0 {
+                    Text(label("有 \(unreadable) 张照片未能读取", "Could not load \(unreadable) photos")).appFont(14)
+                }
+                if failed > 0 {
+                    Text(label("有 \(failed) 张照片分析失败，请点刷新重试",
+                               "Could not analyze \(failed) photos. Tap refresh to retry.")).appFont(14)
                 }
             } else {
                 Text(status).appFont(15)
@@ -128,9 +132,6 @@ struct MemoriesView: View {
             if limited {
                 Text(label("仅统计已授权的照片", "Only selected photos are included.")).appFont(13)
             }
-            Text(label("本机估算 · 同一个人可能被漏算或重复计算",
-                       "On-device estimate. Faces may be missed or counted twice."))
-                .appFont(12).foregroundStyle(AppTheme.gray)
         }
         .foregroundStyle(AppTheme.green)
         .padding()

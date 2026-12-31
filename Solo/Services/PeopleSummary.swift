@@ -23,7 +23,9 @@ enum PeoplePeriod: Hashable {
 
 struct PeopleCount {
     var photos = 0
-    var skipped = 0
+    var unreadable = 0
+    var analysisFailed = 0
+    var skipped: Int { unreadable + analysisFailed }
     var people = 0
 
     func difference(from prior: Self) -> Int? {

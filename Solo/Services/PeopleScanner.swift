@@ -12,7 +12,11 @@ struct DiaryPhoto: Hashable {
 
 // A scan owns its embeddings only until it returns the two counts.
 actor PeopleScanner {
+    #if targetEnvironment(simulator)
+    private lazy var context = CIContext(options: [.useSoftwareRenderer: true])
+    #else
     private lazy var context = CIContext()
+    #endif
     private var model: MLModel?
     private let manager = PHImageManager.default()
 
@@ -20,7 +24,11 @@ actor PeopleScanner {
         if let model { return model }
         guard let url = Bundle.main.url(forResource: "SFace", withExtension: "mlmodelc")
         else { throw CocoaError(.fileNoSuchFile) }
-        let loaded = try MLModel(contentsOf: url, configuration: MLModelConfiguration())
+        let configuration = MLModelConfiguration()
+        #if targetEnvironment(simulator)
+        configuration.computeUnits = .cpuOnly
+        #endif
+        let loaded = try MLModel(contentsOf: url, configuration: configuration)
         model = loaded
         return loaded
     }
@@ -47,20 +55,22 @@ actor PeopleScanner {
             var result = PeopleCount()
             for source in photos {
                 try Task.checkCancellation()
-                try autoreleasepool {
+                autoreleasepool {
                     guard let image = load(source), let cg = image.cgImage
-                    else { result.skipped += 1; return }
+                    else { result.unreadable += 1; return }
                     let ci = CIImage(cgImage: cg).oriented(image.exifOrientation)
-                    let request = VNDetectFaceLandmarksRequest()
                     do {
-                        try VNImageRequestHandler(ciImage: ci, options: [:]).perform([request])
+                        let points = try landmarks(cg, orientation: image.exifOrientation,
+                                                   size: ci.extent.size, source: source)
+                        let embeddings = try points.compactMap { try descriptor($0, in: ci) }
+                        groups.addPhoto(embeddings)
+                        result.photos += 1
                     } catch {
-                        result.skipped += 1
-                        return
+                        result.analysisFailed += 1
+                        #if DEBUG
+                        print("[OneDay] Face analysis failed:", error)
+                        #endif
                     }
-                    let embeddings = try (request.results ?? []).compactMap { try descriptor($0, in: ci) }
-                    groups.addPhoto(embeddings)
-                    result.photos += 1
                 }
                 done += 1
                 if done % 10 == 0 || done == total { await progress(done, total) }
@@ -92,23 +102,50 @@ actor PeopleScanner {
         }
     }
 
-    private func descriptor(_ face: VNFaceObservation, in image: CIImage) throws -> [Float]? {
+    private func landmarks(_ cg: CGImage, orientation: CGImagePropertyOrientation,
+                           size: CGSize, source: Source) throws -> [[CGPoint]] {
+        let request = VNDetectFaceLandmarksRequest()
+        #if targetEnvironment(simulator)
+        request.usesCPUOnly = true
+        #endif
+        do {
+            try VNImageRequestHandler(cgImage: cg, orientation: orientation, options: [:]).perform([request])
+            return (request.results ?? []).compactMap { alignmentPoints($0, size: size) }
+        } catch {
+            #if DEMO
+            if case .file(let name) = source,
+               let points = DemoLandmarks.points(for: name, height: size.height) {
+                #if DEBUG
+                print("[OneDay] Using bundled demo landmarks after Vision error:", error)
+                #endif
+                return points
+            }
+            #endif
+            throw error
+        }
+    }
+
+    private func mean(_ points: [CGPoint]) -> CGPoint {
+        let n = CGFloat(points.count)
+        return CGPoint(x: points.reduce(0) { $0 + $1.x } / n,
+                       y: points.reduce(0) { $0 + $1.y } / n)
+    }
+
+    private func alignmentPoints(_ face: VNFaceObservation, size: CGSize) -> [CGPoint]? {
         guard let landmarks = face.landmarks,
               let left = landmarks.leftEye, let right = landmarks.rightEye,
               let lips = landmarks.outerLips else { return nil }
         func points(_ region: VNFaceLandmarkRegion2D) -> [CGPoint] {
-            region.pointsInImage(imageSize: image.extent.size)
-        }
-        func mean(_ points: [CGPoint]) -> CGPoint {
-            let n = CGFloat(points.count)
-            return CGPoint(x: points.reduce(0) { $0 + $1.x } / n,
-                           y: points.reduce(0) { $0 + $1.y } / n)
+            region.pointsInImage(imageSize: size)
         }
         let l = points(left), r = points(right), mouth = points(lips)
         guard !l.isEmpty, !r.isEmpty, let a = mouth.min(by: { $0.x < $1.x }),
               let b = mouth.max(by: { $0.x < $1.x }) else { return nil }
+        return [mean(l), mean(r)].sorted { $0.x < $1.x } + [a, b]
+    }
+
+    private func descriptor(_ src: [CGPoint], in image: CIImage) throws -> [Float]? {
         // SFace template in Core Image's lower-left coordinate system.
-        let src = [mean(l), mean(r)].sorted { $0.x < $1.x } + [a, b]
         let dst = [CGPoint(x: 38.29, y: 60.30), CGPoint(x: 73.53, y: 60.50),
                    CGPoint(x: 41.55, y: 19.63), CGPoint(x: 70.73, y: 19.80)]
         let p = mean(src), q = mean(dst)
