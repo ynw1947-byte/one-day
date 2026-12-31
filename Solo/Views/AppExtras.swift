@@ -56,7 +56,9 @@ struct SplashView: View {
                         verticalColumn("无论今天过得如何")
                     }
                 } else {
-                    Text(strings.splashQuote.filter { !$0.isPunctuation })
+                    Text(verbatim: "However today went\nit was just one day")
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
                         .appFont(22, .medium)
                         .foregroundStyle(AppTheme.green)
                         .multilineTextAlignment(.center)
