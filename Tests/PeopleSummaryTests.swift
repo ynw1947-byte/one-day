@@ -1,9 +1,22 @@
-// swiftc Solo/Services/PeopleSummary.swift Tests/PeopleSummaryTests.swift -o /tmp/people-tests && /tmp/people-tests
+// swiftc Solo/Services/TextDraft.swift Solo/Services/PeopleSummary.swift Tests/PeopleSummaryTests.swift -o /tmp/people-tests && /tmp/people-tests
 import Foundation
 
 @main
 struct PeopleSummaryTests {
-    static func main() {
+    static func main() throws {
+        try checkDrafts()
+        func selected(_ widths: [CGFloat], landscape: Bool = false) -> Int {
+            let size = landscape ? CGSize(width: 1600, height: 900) : CGSize(width: 900, height: 1600)
+            return PhotoSubjects.select(widths, size: size) {
+                CGRect(x: 0, y: 0, width: $0 / size.width, height: $0 / size.height)
+            }.count
+        }
+        precondition(selected([]) == 0)
+        precondition(selected([21, 28]) == 0)
+        precondition(selected([55, 65, 70]) == 3)
+        precondition(selected([55, 65, 70], landscape: true) == 3)
+        precondition(selected([250, 180, 80]) == 2)
+        precondition(selected([250, 180, 80], landscape: true) == 2)
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!
         func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
@@ -70,6 +83,36 @@ struct PeopleSummaryTests {
         precondition(PeopleCount(unreadable: 5).difference(from: two) == nil)
         precondition(PeopleCount(analysisFailed: 18).difference(from: two) == nil)
         precondition(PeopleCount(unreadable: 3, analysisFailed: 15).skipped == 18)
-        print("Calendar, grouping and comparison tests passed")
+        print("Draft, subject selection, calendar, grouping and comparison tests passed")
+    }
+
+    static func checkDrafts() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let new = TextDraft(directory: folder)
+        let id = UUID()
+        let edit = TextDraft(postID: id, directory: folder)
+        var session = DraftSession(file: new)
+        session.open()
+        precondition(session.ready && session.text.isEmpty)
+        session.text = String(repeating: "一日 🌤\n", count: 2000)
+        session.flush()
+        try edit.update("", original: "old")
+        var restored = DraftSession(file: TextDraft(directory: folder))
+        restored.open()
+        precondition(restored.text == session.text)
+        var editing = DraftSession(file: TextDraft(postID: id, directory: folder), original: "old")
+        editing.open()
+        precondition(editing.text.isEmpty)
+        try restored.finish()
+        restored.flush()
+        let cleared = try new.read()
+        let pending = try edit.read()
+        precondition(cleared == nil && pending == "")
+        editing.text = "old"
+        editing.flush()
+        let reverted = try edit.read()
+        precondition(reverted == nil)
+        try edit.clear()
     }
 }

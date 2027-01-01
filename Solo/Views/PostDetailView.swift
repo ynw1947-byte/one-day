@@ -9,7 +9,9 @@ struct PostDetailView: View {
     let strings: Strings
 
     @State private var isEditing = false
-    @State private var draftText = ""
+    @State private var draft = DraftSession()
+    @State private var saveFailed = false
+    @State private var deleteFailed = false
     @State private var showingDeleteConfirm = false
 
     var body: some View {
@@ -48,7 +50,7 @@ struct PostDetailView: View {
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button(strings.edit) {
-                    draftText = post.text
+                    draft = DraftSession(file: TextDraft(postID: post.id), original: post.text)
                     isEditing = true
                 }
                 Button(role: .destructive) {
@@ -60,22 +62,35 @@ struct PostDetailView: View {
         }
         .sheet(isPresented: $isEditing) {
             NavigationStack {
-                TextEditor(text: $draftText)
+                TextEditor(text: $draft.text)
                     .appFont(17, .medium)
                     .padding()
                     .navigationTitle(strings.editText)
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            DraftCancelButton(strings: strings, draft: $draft)
+                        }
                         ToolbarItem(placement: .confirmationAction) {
                             Button(strings.done) {
-                                post.text = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
-                                try? modelContext.save()
-                                isEditing = false
+                                post.text = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                                do {
+                                    try modelContext.save()
+                                    try? draft.finish()
+                                    isEditing = false
+                                } catch {
+                                    modelContext.rollback()
+                                    saveFailed = true
+                                }
                             }
                         }
                     }
             }
+            .disabled(!draft.ready)
+            .modifier(DraftAutosave(draft: $draft, strings: strings))
+            .alert(strings.saveError, isPresented: $saveFailed) { Button("OK") {} }
         }
+        .alert(strings.saveError, isPresented: $deleteFailed) { Button("OK") {} }
         .confirmationDialog(strings.deleteTitle, isPresented: $showingDeleteConfirm, titleVisibility: .visible) {
             Button(strings.delete, role: .destructive) { deletePost() }
         } message: {
@@ -84,11 +99,17 @@ struct PostDetailView: View {
     }
 
     private func deletePost() {
-        for filename in post.photoFilenames {
-            PhotoStore.delete(filename: filename)
-        }
+        let file = TextDraft(postID: post.id)
+        let photos = post.photoFilenames
         modelContext.delete(post)
-        try? modelContext.save()
-        dismiss()
+        do {
+            try modelContext.save()
+            try? file.clear()
+            photos.forEach { PhotoStore.delete(filename: $0) }
+            dismiss()
+        } catch {
+            modelContext.rollback()
+            deleteFailed = true
+        }
     }
 }

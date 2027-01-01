@@ -14,6 +14,7 @@
 		35F2BFB4453411578DDE275E /* SFace.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 9785313A34B17E6EC8B839FD /* SFace.mlmodel */; };
 		D47389CCD6FF8B46C49091C3 /* PeopleScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C104A0908262912334B2B8E /* PeopleScanner.swift */; };
 		D5D467E144E41EFD69C28BEB /* PeopleSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5518AF2384EB03A6CCE92E /* PeopleSummary.swift */; };
+		C83A1125B5AB4001928BF5CC /* TextDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3BFE9F8C55C43F2B670203A /* TextDraft.swift */; };
 		D52B3C4D5E6F708192A3B4C5D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2B3C4D5E6F708192A3B4C5D /* ContentView.swift */; };
 		D62B3C4D5E6F708192A3B4C5D /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2B3C4D5E6F708192A3B4C5D /* TimelineView.swift */; };
 		D72B3C4D5E6F708192A3B4C5D /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2B3C4D5E6F708192A3B4C5D /* ComposeView.swift */; };
@@ -34,6 +35,7 @@
 		89EC40860A4A316637D7282A /* SFace.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 9785313A34B17E6EC8B839FD /* SFace.mlmodel */; };
 		603B158746CFD11965CD20B9 /* PeopleScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C104A0908262912334B2B8E /* PeopleScanner.swift */; };
 		6E59924157D824D3F8BC1E29 /* PeopleSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5518AF2384EB03A6CCE92E /* PeopleSummary.swift */; };
+		523AD2C757F74E18B31F15CE /* TextDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3BFE9F8C55C43F2B670203A /* TextDraft.swift */; };
 		75DE6A8641AD0B715EE5A352 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF2B3C4D5E6F708192A3B4C5D /* ContentView.swift */; };
 		C7A7FA103F14B7A4D28A8FC8 /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2B3C4D5E6F708192A3B4C5D /* TimelineView.swift */; };
 		8B8571D861C9A61AFE47D4AD /* ComposeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2B3C4D5E6F708192A3B4C5D /* ComposeView.swift */; };
@@ -72,6 +74,7 @@
 		2E58E0C1EA673CD22BD3A55A = {isa = PBXFileReference; lastKnownFileType = folder; path = "Demo/Photos"; sourceTree = "<group>"; };
 		801C34269F74ED383FC97DE3 /* OneDayDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OneDayDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F5518AF2384EB03A6CCE92E /* PeopleSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PeopleSummary.swift"; sourceTree = "<group>"; };
+		A3BFE9F8C55C43F2B670203A /* TextDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TextDraft.swift"; sourceTree = "<group>"; };
 		6C104A0908262912334B2B8E /* PeopleScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PeopleScanner.swift"; sourceTree = "<group>"; };
 		9785313A34B17E6EC8B839FD /* SFace.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = "SFace.mlmodel"; sourceTree = "<group>"; };
 		55E6C522CAA129E46592FE55 /* SFace-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SFace-LICENSE.txt"; sourceTree = "<group>"; };
@@ -153,6 +156,7 @@
 				9785313A34B17E6EC8B839FD /* SFace.mlmodel */,
 				6C104A0908262912334B2B8E /* PeopleScanner.swift */,
 				8F5518AF2384EB03A6CCE92E /* PeopleSummary.swift */,
+				A3BFE9F8C55C43F2B670203A /* TextDraft.swift */,
 				CB2B3C4D5E6F708192A3B4C5D /* AppSettings.swift */,
 			);
 			path = Services;
@@ -294,6 +298,7 @@
 				35F2BFB4453411578DDE275E /* SFace.mlmodel in Sources */,
 				D47389CCD6FF8B46C49091C3 /* PeopleScanner.swift in Sources */,
 				D5D467E144E41EFD69C28BEB /* PeopleSummary.swift in Sources */,
+				C83A1125B5AB4001928BF5CC /* TextDraft.swift in Sources */,
 				D52B3C4D5E6F708192A3B4C5D /* ContentView.swift in Sources */,
 				D62B3C4D5E6F708192A3B4C5D /* TimelineView.swift in Sources */,
 				D72B3C4D5E6F708192A3B4C5D /* ComposeView.swift in Sources */,
@@ -317,6 +322,7 @@
 				89EC40860A4A316637D7282A /* SFace.mlmodel in Sources */,
 				603B158746CFD11965CD20B9 /* PeopleScanner.swift in Sources */,
 				6E59924157D824D3F8BC1E29 /* PeopleSummary.swift in Sources */,
+				523AD2C757F74E18B31F15CE /* TextDraft.swift in Sources */,
 				75DE6A8641AD0B715EE5A352 /* ContentView.swift in Sources */,
 				C7A7FA103F14B7A4D28A8FC8 /* TimelineView.swift in Sources */,
 				8B8571D861C9A61AFE47D4AD /* ComposeView.swift in Sources */,

@@ -6,6 +6,9 @@ Run `./Tests/run.sh` from the repository root. This standalone Swift executable 
 | --- | --- | --- |
 | OneDayDemo | Cold launch, tap early, then relaunch and wait | Either path opens the timeline. The profile and compose buttons respond. |
 | OneDayDemo | Change language, relaunch and open Memories | Seed text follows the chosen language. Annual and monthly views remain accessible. |
+| Solo | Type several paragraphs, swipe down immediately, then reopen with +. Repeat after relaunch and on two existing posts. | Text resumes in the correct editor. Published entries stay unchanged until saved. Discard and publish both clear the corresponding draft. |
+| Solo | Cold launch in each Chinese font on a compact phone and with larger text | Both columns fit above the tap hint. English keeps its two lines. |
+| Solo | Refresh Memories for a landscape with distant pedestrians, then a nearby group with a passerby in the background | Check for zero in the landscape and compare the group with a manual count. Record misses as well as false positives. |
 | Solo | Save text only, photo only, then nine images with text. Force quit and reopen. | All three entries persist with the original photo order. |
 | Solo | Edit text, cancel a deletion, then confirm deletion on a test entry | Cancel preserves the entry. Confirm removes only the chosen entry after relaunch. |
 | Solo | Deny library access, then grant limited access | Journal scanning still works. Library results respect the selection and show limited access. |

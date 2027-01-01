@@ -72,3 +72,18 @@ struct FaceGroups {
         }
     }
 }
+
+// Vision reports normalized rectangles. Compare face widths on the short image
+// edge so that rotating the camera doesn't change how prominent a person is.
+enum PhotoSubjects {
+    static func select<T>(_ faces: [T], size: CGSize, bounds: (T) -> CGRect) -> [T] {
+        let shortEdge = min(size.width, size.height)
+        guard shortEdge > 0 else { return [] }
+        func width(_ face: T) -> CGFloat {
+            bounds(face).width * size.width / shortEdge
+        }
+        let largest = faces.map(width).max() ?? 0
+        let threshold = max(0.06, largest * 0.40)
+        return faces.filter { width($0) >= threshold }
+    }
+}

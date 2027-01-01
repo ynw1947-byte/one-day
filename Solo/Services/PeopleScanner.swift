@@ -110,7 +110,8 @@ actor PeopleScanner {
         #endif
         do {
             try VNImageRequestHandler(cgImage: cg, orientation: orientation, options: [:]).perform([request])
-            return (request.results ?? []).compactMap { alignmentPoints($0, size: size) }
+            let subjects = PhotoSubjects.select(request.results ?? [], size: size) { $0.boundingBox }
+            return subjects.compactMap { alignmentPoints($0, size: size) }
         } catch {
             #if DEMO
             if case .file(let name) = source,
@@ -174,7 +175,7 @@ actor PeopleScanner {
     }
 }
 
-private extension UIImage {
+extension UIImage {
     var exifOrientation: CGImagePropertyOrientation {
         switch imageOrientation {
         case .up: return .up

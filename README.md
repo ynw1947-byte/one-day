@@ -31,6 +31,7 @@ Pre-release iPhone app. [Run the demo](#run-the-app) · [Trace the AI feature](#
 
 - **Opening ritual.** A cold launch shows the quote without punctuation, in two vertical Chinese columns read right to left or two centred English lines. Tap to enter. The simulator demo also advances after three seconds.
 - **Today on the home screen.** The timeline filters entries by local date. Older entries stay in the calendar. Memories groups earlier entries from the same month and day by year.
+- **Text drafts.** Swipe down, then reopen the new entry or edit the same post to resume. Drafts are stored locally and separately from published entries. Select photos again after closing the editor.
 - **Book-page cards.** A caption and photo share the card. Text-only and photo-only entries use its full width. Tap for the full entry, edit the text or delete the entry.
 - **Typography.** The background is warm apricot (`#FFE4B5`). The main app defaults to system PingFang. Three [bundled fonts](Solo/Fonts/Sources.txt) provide serif, Kai and rounded styles. The language setting follows the system or selects Chinese or English. iOS controls the localized Home Screen name.
 
@@ -52,13 +53,13 @@ Open `Solo.xcodeproj` in Xcode with an iOS 17 or later SDK. Choose a scheme and 
 The original average counted the same face repeatedly. The current question is how many different people appear across a period. For example, if the same two friends appear in three photos, the intended count is two. The entry detail still reports face detections for that entry.
 
 1. **Select photos.** Journal photos use entry dates. Choosing the system library requests PhotoKit access and uses creation dates. Limited access includes only authorized photos. The scanner skips unavailable files and does not request iCloud downloads.
-2. **Locate faces.** [PeopleScanner](Solo/Services/PeopleScanner.swift) runs Vision landmark detection and aligns each crop to 112 × 112 pixels using the eyes and mouth corners. If Vision throws on bundled demo images, the demo can use [precomputed landmarks](Demo/DemoApp.swift). User photos do not use this fallback.
+2. **Locate faces.** [PeopleScanner](Solo/Services/PeopleScanner.swift) runs Vision landmark detection. Before alignment, it skips faces narrower than 6% of the image’s shorter edge or 40% of the widest face. It aligns each remaining crop to 112 × 112 pixels using the eyes and mouth corners. If Vision throws on bundled demo images, the demo can use [precomputed landmarks](Demo/DemoApp.swift). User photos do not use this fallback.
 3. **Compare locally.** A pretrained SFace model produces a 128-value descriptor. [FaceGroups](Solo/Services/PeopleSummary.swift) normalizes it and compares it with each group's centre using cosine similarity. Each group can match at most one face per photo. The reference cutoff of 0.363 comes from [OpenCV's SFace example](https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html).
 4. **Report a difference.** Each period gets its own groups. The UI subtracts the prior count from the current count and handles increases, decreases and ties. A period without analyzed photos cannot support a comparison. The difference describes total counts, not which individuals joined or left.
 
 The last three days of a month default to Month, except at year end. Otherwise the default is Year. The picker allows manual switching. A partial month or year is compared with the entire previous period.
 
-**Limits.** Pose, lighting, similar appearances and scan order can split or merge groups. The threshold has not been calibrated on a representative personal photo library. The estimate is unsuitable for verifying identity. Large libraries can take time to rescan.
+**Limits.** Face size is a proxy for prominence. Nearby strangers may count and distant group members may be missed. Existing entry detail counts retain their original values, while Memories rescans the photos. Pose, lighting, similar appearances and scan order can split or merge groups. The threshold has not been calibrated on a representative personal photo library. The estimate is unsuitable for verifying identity. Large libraries can take time to rescan.
 
 **Data handling.** SwiftData stores entries. The app copies up to nine selected photos per entry into its sandbox. There is no app account or backend. Face descriptors are held in memory during a scan. The app does not store named face profiles or read Apple's People groups. Device backup settings are separate.
 
@@ -70,7 +71,7 @@ With Swift installed, run the following at the repository root.
 ./Tests/run.sh
 ```
 
-The [Swift checks](Tests/PeopleSummaryTests.swift) exercise calendar boundaries, daylight saving time, missing data, positive, negative and zero differences, repeated faces, and the matching threshold with synthetic vectors. They do not measure image recognition accuracy. A separate [model conversion check](Tests/README.md#optional-model-conversion-check) compares descriptors from the original and exported weights on four demo face crops. All four exceeded 0.999 cosine similarity in ONNX Runtime. [Device checks](Tests/README.md) remain open before release.
+The [Swift checks](Tests/PeopleSummaryTests.swift) exercise draft restoration, synthetic face sizes, calendar boundaries, daylight saving time, missing data, positive, negative and zero differences, repeated faces, and the matching threshold with synthetic vectors. They do not measure image recognition accuracy. A separate [model conversion check](Tests/README.md#optional-model-conversion-check) compares descriptors from the original and exported weights on four demo face crops. All four exceeded 0.999 cosine similarity in ONNX Runtime. [Device checks](Tests/README.md) remain open before release.
 
 ## Project structure
 

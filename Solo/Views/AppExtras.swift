@@ -44,18 +44,25 @@ struct SplashView: View {
             // 全屏不透明底，确保盖住下面所有内容
             AppTheme.background
                 .ignoresSafeArea()
-            VStack(spacing: 40) {
-                Image("LogoMark")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 90, height: 90)
-                if strings.isChinese {
-                    // 右列先读，左列接续
-                    HStack(alignment: .top, spacing: 36) {
-                        verticalColumn("都只是一日而已")
-                        verticalColumn("无论今天过得如何")
+            if strings.isChinese {
+                VStack(spacing: 24) {
+                    GeometryReader { space in
+                        // Eight equal cells keep the two columns aligned across fonts.
+                        let scale = min(1, space.size.height / 546, space.size.width / 130)
+                        VStack(spacing: 40 * scale) {
+                            logo(size: 90 * scale)
+                            HStack(alignment: .top, spacing: 36 * scale) {
+                                verticalColumn("都只是一日而已", scale: scale)
+                                verticalColumn("无论今天过得如何", scale: scale)
+                            }
+                        }
+                        .frame(width: space.size.width, height: space.size.height)
                     }
-                } else {
+                    hint
+                }
+            } else {
+                VStack(spacing: 40) {
+                    logo(size: 90)
                     Text(verbatim: "However today went\nit was just one day")
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
@@ -64,14 +71,10 @@ struct SplashView: View {
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 40)
                 }
-            }
-            // 底部小提示：轻触进入
-            VStack {
-                Spacer()
-                Text(strings.isChinese ? "轻触进入" : "Tap to enter")
-                    .appFont(14, .medium)
-                    .foregroundStyle(AppTheme.gray)
-                    .padding(.bottom, 48)
+                VStack {
+                    Spacer()
+                    hint
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -79,11 +82,29 @@ struct SplashView: View {
         .onTapGesture { onTap() }
     }
 
-    private func verticalColumn(_ text: String) -> some View {
-        VStack(spacing: 12) {
+    private var hint: some View {
+        Text(strings.isChinese ? "轻触进入" : "Tap to enter")
+            .appFont(14, .medium)
+            .foregroundStyle(AppTheme.gray)
+            .fixedSize()
+            .padding(.bottom, 48)
+    }
+
+    private func logo(size: CGFloat) -> some View {
+        Image("LogoMark")
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+    }
+
+    private func verticalColumn(_ text: String, scale: CGFloat) -> some View {
+        VStack(spacing: 0) {
             ForEach(Array(text.enumerated()), id: \.offset) { _, ch in
                 Text(String(ch))
-                    .appFont(28, .semibold)
+                    .appFont(28 * scale, .semibold)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.2)
+                    .frame(width: 46 * scale, height: 52 * scale)
                     .foregroundStyle(AppTheme.green)
             }
         }

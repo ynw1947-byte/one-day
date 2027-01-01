@@ -9,20 +9,22 @@ struct ComposeView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
-    @State private var text = ""
+    @State private var draft = DraftSession()
+    @State private var saveFailed = false
+    @State private var loading = false
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var previews: [UIImage] = []
     @State private var isSaving = false
 
     private var canPublish: Bool {
-        let hasText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        return (hasText || !previews.isEmpty) && !isSaving
+        let hasText = !draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return (hasText || !previews.isEmpty) && draft.ready && !loading && pickerItems.count == previews.count && !isSaving
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                TextEditor(text: $text)
+                TextEditor(text: $draft.text)
                     .appFont(17, .medium)
                     .foregroundStyle(AppTheme.green)
                     .frame(minHeight: 140)
@@ -60,15 +62,25 @@ struct ComposeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(strings.cancel) { dismiss() }
+                    DraftCancelButton(strings: strings, draft: $draft)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(strings.publish) { Task { await save() } }
-                        .disabled(!canPublish)
+                    Button(strings.publish) {
+                        isSaving = true
+                        Task { await save() }
+                    }
+                    .disabled(!canPublish)
                 }
             }
-            .onChange(of: pickerItems) { _, newItems in
-                Task { await loadPreviews(from: newItems) }
+            .task(id: pickerItems) {
+                loading = true
+                await loadPreviews(from: pickerItems)
+            }
+            .disabled(isSaving || !draft.ready)
+            .modifier(DraftAutosave(draft: $draft, strings: strings))
+            .interactiveDismissDisabled(isSaving)
+            .alert(strings.saveError, isPresented: $saveFailed) {
+                Button("OK") {}
             }
         }
     }
@@ -81,25 +93,79 @@ struct ComposeView: View {
                 images.append(img)
             }
         }
-        await MainActor.run { previews = images }
+        guard !Task.isCancelled, items == pickerItems else { return }
+        previews = images
+        loading = false
+        if images.count != items.count { saveFailed = true }
     }
 
+    @MainActor
     private func save() async {
-        isSaving = true
+        draft.flush()
         var filenames: [String] = []
         var faces = 0
-        for img in previews {
-            if let name = PhotoStore.save(img) {
+        do {
+            for img in previews {
+                guard let name = PhotoStore.save(img) else { throw CocoaError(.fileWriteUnknown) }
                 filenames.append(name)
                 faces += await FaceCounter.count(in: img)
             }
+            let trimmed = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            modelContext.insert(Post(text: trimmed, photoFilenames: filenames, faceCount: faces))
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            filenames.forEach { PhotoStore.delete(filename: $0) }
+            isSaving = false
+            saveFailed = true
+            return
         }
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let post = Post(text: trimmed, photoFilenames: filenames, faceCount: faces)
-        await MainActor.run {
-            modelContext.insert(post)
-            try? modelContext.save()
-            dismiss()
+        try? draft.finish()
+        dismiss()
+    }
+}
+
+// Coalesce typing, but flush synchronously when the sheet closes or the app leaves the foreground.
+struct DraftAutosave: ViewModifier {
+    @Binding var draft: DraftSession
+    let strings: Strings
+    @Environment(\.scenePhase) private var phase
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { draft.open() }
+            .task(id: draft.text) {
+                do { try await Task.sleep(for: .milliseconds(350)) } catch { return }
+                draft.flush()
+            }
+            .onChange(of: phase) { _, next in
+                if next != .active { draft.flush() }
+            }
+            .onDisappear { draft.flush() }
+            .alert(strings.draftError, isPresented: $draft.failed) {
+                Button("OK") {}
+            }
+    }
+}
+
+struct DraftCancelButton: View {
+    let strings: Strings
+    @Binding var draft: DraftSession
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirming = false
+
+    var body: some View {
+        Button(strings.cancel) {
+            if draft.text == draft.original { dismiss() }
+            else { confirming = true }
+        }
+        .confirmationDialog(strings.discardDraft, isPresented: $confirming) {
+            Button(strings.discardDraft, role: .destructive) {
+                do {
+                    try draft.finish()
+                    dismiss()
+                } catch { draft.failed = true }
+            }
         }
     }
 }

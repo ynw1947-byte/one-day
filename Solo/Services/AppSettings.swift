@@ -53,6 +53,9 @@ struct Strings {
     }
     var newEntry: String { t("新记录", "New Entry") }
     var cancel: String { t("取消", "Cancel") }
+    var discardDraft: String { t("丢弃草稿", "Discard Draft") }
+    var draftError: String { t("无法读写文字草稿，请检查存储空间后重试。", "Cannot access the text draft. Check available storage and retry.") }
+    var saveError: String { t("保存失败，请重试。", "Could not save. Please try again.") }
     var publish: String { t("发布", "Post") }
     var composePlaceholder: String { t("今天发生了什么？", "What happened today?") }
 
