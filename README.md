@@ -26,7 +26,7 @@ In **Memories**, you can revisit this day in past years. A feature called **Your
 
 I hope this small comparison helps you notice something that’s easy to miss from one day to the next. As you make time for the things you love, your world may be quietly growing. Even when your days feel much the same, the life you’re building can be just as rich as the ones you admire online.
 
-![One Day mockups showing a journal entry and a year-over-year comparison in Memories](screenshots/overview.jpg)
+![From my world to yours. Two entries a year apart change from “I took the long way home” to “We took the long way home.” Memories shows one more person in this year’s photos.](screenshots/overview.jpg)
 
 *Mockups show fictional entries and sample counts.*
 
