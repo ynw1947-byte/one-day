@@ -3,30 +3,37 @@
 </p>
 
 <h1 align="center">One Day</h1>
-<p align="center"><strong>A private photo journal for iPhone</strong><br>
-<em>However today went<br>it was just one day</em></p>
+<p align="center"><strong>A private photo journal for iPhone</strong></p>
 
 **iOS 17+ · SwiftUI · SwiftData · Vision · Core ML**<br>
 Pre-release · Tested on an iPhone · [Try the demo](Demo/README.md) · [Explore the on-device model](#people-in-memories) · [Review the tests](#verification)
 
 ## Concept
 
-> We came for lunch and stayed until the dinner menus came out.
+During my second year at university, I spent so much time watching other people live their lives that I barely noticed my own. Whether I was scrolling through social media or sitting in the university library, I kept wondering why everyone else seemed to be having a more interesting day.
 
-That line from the demo captures the kind of moment One Day is for. You might have a photo of the food. A sentence brings back how much you had to say to each other.
+One day, walking home from class, I realized I was judging my whole life by how that one day had gone. I wrote down a sentence to remind myself.
 
-One Day borrows the familiar act of posting a photo and a caption, then leaves out the audience. The home screen holds **just today**. Tomorrow starts with a blank page. When you want to look back, the calendar takes you to a date you remember, and Memories brings back the same day in earlier years.
+> However today went, it was just one day.
+
+I built **One Day** to help people rediscover the value of their own ordinary days. It’s a private timeline of your own posts. With no audience to impress, you can write a few words or keep a photo simply because something mattered to you. The home screen shows only today. The calendar keeps earlier entries within reach.
+
+**I hope that paying closer attention to your own life can gradually make your world bigger.** As you make time for what you care about, you may meet people who bring that same care to their own lives.
+
+Maybe you start taking a longer route home because you like the walk. One afternoon you invite a classmate along. Soon you’re walking home together every week, and somewhere along the way, a classmate has become a friend.
+
+In **Memories**, you can revisit this day in past years. A feature called **Your World** estimates how many different people appear in your photos this month or year and compares that with the previous period. A number can’t tell you what a friendship means. It might prompt you to look back and remember how one started.
 
 ![One Day mockups showing a journal entry and a year-over-year comparison in Memories](screenshots/overview.jpg)
 
-*Mockups use fictional demo entries and illustrative counts. The [older simulator captures](screenshots/) show an earlier design.*
+*Mockups show fictional entries and sample counts.*
 
 ## What changed after testing on an iPhone
 
 | Observation | Design change |
 | --- | --- |
-| A swipe closed the editor in the middle of a long entry. | [Text drafts](Solo/Services/TextDraft.swift) save locally after a pause and when the editor closes. Tap **+** or edit the same entry to resume. Photos must be selected again. |
-| A street scene with distant pedestrians returned a count of one. | Memories now filters small faces before grouping them. A distant friend may also be filtered out, so the result remains an estimate. |
+| I accidentally swiped down while writing a long text entry. The editor closed and I lost the unsaved text. | [Text drafts](Solo/Services/TextDraft.swift) save locally after a pause and when the editor closes. Tap **+** or edit the same entry to resume. Photos must be selected again. |
+| Your World counted one person in a set of photos where the only people visible were two distant passersby. | Memories now filters small faces before grouping them. A distant friend may also be filtered out, so the result remains an estimate. |
 | Taller Chinese typefaces crowded the tap prompt. Short entries could leave white edges. | The vertical quote and prompt have separate space. The entry background fills the screen even for a single line. |
 
 The app supports English and Chinese, four typefaces and a warm apricot background (`#FFE4B5`). Tap the opening screen to enter. English uses two centred lines. Chinese reads vertically from right to left.
