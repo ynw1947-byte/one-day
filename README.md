@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">One Day</h1>
-<p align="center"><strong>A private photo journal for iPhone</strong></p>
+<p align="center"><strong>A private journaling app for iOS</strong></p>
 
 **iOS 17+ · SwiftUI · SwiftData · Vision · Core ML**<br>
 Pre-release · Tested on an iPhone · [Try the demo](Demo/README.md) · [Explore the on-device model](#people-in-memories) · [Review the tests](#verification)
@@ -16,7 +16,7 @@ One day, walking home from class, I realized I was judging my whole life by how 
 
 > However today went, it was just one day.
 
-I built **One Day** to help people rediscover the value of their own ordinary days. It’s a private timeline of your own posts. With no audience to impress, you can write a few words or keep a photo simply because something mattered to you. The home screen shows only today. The calendar keeps earlier entries within reach.
+I built **One Day** to help people rediscover the value of their own ordinary days. It’s a private timeline of your own posts. With no audience to impress, you can record your day in words, photos, or both. The home screen shows only today. The calendar keeps earlier entries within reach.
 
 **I hope that paying closer attention to your own life can gradually make your world bigger.** As you make time for what you care about, you may meet people who bring that same care to their own lives.
 
@@ -26,7 +26,7 @@ In **Memories**, you can revisit this day in past years. A feature called **Your
 
 I hope this small comparison helps you notice something that’s easy to miss from one day to the next. As you make time for the things you love, your world may be quietly growing. Even when your days feel much the same, the life you’re building can be just as rich as the ones you admire online.
 
-![From my world to yours. Two entries a year apart change from “I took the long way home” to “We took the long way home.” Memories shows one more person in this year’s photos.](screenshots/overview.jpg)
+![From my world to yours. The timeline shows text, photos and combinations of both. Two entries a year apart change from “I took the long way home” to “We took the long way home.” Memories shows one more person in this year’s photos.](screenshots/overview.jpg)
 
 *Mockups show fictional entries and sample counts.*
 
