@@ -42,9 +42,11 @@ struct PostDetailView: View {
                         .foregroundStyle(AppTheme.gray)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
         }
-        .background(AppTheme.background)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { AppTheme.background.ignoresSafeArea() }
         .navigationTitle(strings.entry)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
