@@ -1,25 +1,29 @@
-# 一日 · 海边小城
+# One Day simulator demo
 
-## 直接看日记
+Explore a seaside town through 20 fictional entries and 18 AI-generated photos. The sample journal is built in, so you can start with an empty Simulator photo library.
 
-打开项目根目录的 Solo.xcodeproj。在 Xcode 顶部点运行设备左侧的 Solo，选择 OneDayDemo 和一台 iPhone 模拟器，按 ⌘R。轻触过渡页或等待 3 秒进入，不需要导入相册。切回 Solo 可运行原应用。
+## Take a quick tour
 
-OneDayDemo 只面向模拟器，使用独立的应用标识和内存数据库。每次重新启动会重建 20 条虚构记录，试发或修改的日记不会保留。昵称、头像、语言和字体设置会保留。默认中文、宋体。改成英文再重启可看英文日记。配图为 AI 生成，人脸数量为示例值。演示时间按当地日历预排，可能晚于当前时刻。
+1. Open `Solo.xcodeproj` in Xcode. Select **OneDayDemo** and an iPhone Simulator, then press **⌘R**. Tap the opening screen or wait three seconds.
+2. The demo starts in Chinese with a serif typeface. For English, tap the profile at the top right, choose **English** in the language picker, then quit and relaunch the demo to regenerate the sample entries in English.
+3. Open the beach entry to see both photos. Return to the timeline and scroll back through lunch and breakfast.
+4. Tap **My One Day** and select a marked date. Near the start of a month, go back one month to find more entries.
+5. Open **Memories** to revisit the kitten's first day home. Switch between Month and Year to compare the estimates.
 
-## 试试自己发图
+Press **⌘S** in Simulator to capture a screen. The demo schedules entries in local time, so some entries may appear later than the current time.
 
-模拟器相册和应用内的日记是分开的。导入只需做一次。
+## What persists
 
-1. 打开 Simulator。若正在选图，点左上角 ×。按 ⌘⇧H 回到模拟器桌面。
-2. 在 Mac 的 Finder 打开 Photos 文件夹，按 ⌘A 选中 18 张 JPG。把选中的文件拖到模拟器的手机屏幕中央再松手。
-3. 打开模拟器的彩色花朵「照片」检查。回到一日，点底部加号，再点添加照片。
+The demo uses its own app identifier and recreates the in-memory journal on launch. Entries you add or edit reset. The profile, language and font settings persist. Use the **Solo** scheme to test a persistent journal on an iPhone. Solo excludes the demo entry point and sample photo folder.
 
-若拖动失败，只开一台模拟器。在 Mac 终端输入 bash 和一个空格，把 Import.command 拖进终端，再按回车。该脚本使用 Xcode 的 simctl addmedia，仅添加照片。重复导入可能产生副本。
+Seeded entry counts are illustrative. If Vision fails on a bundled demo image, the demo can use precomputed landmarks. See [how Memories works](../README.md#people-in-memories) before interpreting results.
 
-## 建议截图顺序
+## Optional photo import
 
-- 首页先拍海边散步和帆船，再往下滚到朋友午餐和早餐。
-- 点第一条记录展示两张照片和全文。
-- 点左上角「我的一日」，在日历里点有圆点的日期。月初可切到上个月。
-- 进入回忆，看往年同一天第一次抱回家的小猫。
-- 在模拟器里按 ⌘S 保存截图。正式发布请使用 Solo，演示入口和图片不会打包进 Solo。
+To try composing a new entry, drag the JPG files from [Photos](Photos/) onto a running iPhone Simulator. You can also boot exactly one simulator and run this command from the repository root.
+
+```sh
+bash Demo/Import.command
+```
+
+Check the Photos app, reopen the journal's photo picker and select a photo. Importing again may create duplicates.
