@@ -22,7 +22,9 @@ I built **One Day** to help people rediscover the value of their own ordinary da
 
 Maybe you start taking a longer route home because you like the walk. Over time, you notice that someone from your class takes the same route. Soon you’re walking home together every week, and somewhere along the way, a classmate has become a friend.
 
-In **Memories**, you can revisit this day in past years. A feature called **Your World** estimates how many different people appear in your photos this month or year and compares that with the previous period. A number can’t tell you what a friendship means. It might prompt you to look back and remember how one started.
+In **Memories**, you can revisit this day in past years. A feature called **Your World** estimates how many different people appear in your photos this month or year and compares that with the previous period.
+
+I hope this small comparison helps you notice something that’s easy to miss from one day to the next. As you make time for the things you love, your world may be quietly growing. Even when your days feel much the same, the life you’re building can be just as rich as the ones you admire online.
 
 ![One Day mockups showing a journal entry and a year-over-year comparison in Memories](screenshots/overview.jpg)
 
