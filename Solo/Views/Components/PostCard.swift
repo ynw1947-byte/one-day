@@ -1,19 +1,19 @@
 import SwiftUI
 
-// 时间线 / 日历 / 回忆里共用的帖子卡片
-// 书页式排版（2026-12-28）：左半文字、右半图片，像翻开的一页书；
-// 文字只露开头、截断省略，点进详情看全文。无图时文字占满整卡；
-// 只有图片没有文字时，纯图片铺满整卡挂在主页上。
+// Timeline, Calendar and Memories share this card layout.
+// Mixed entries resemble an open book, with text on the left and a photo on the right.
+// Tap a truncated preview to read the full entry. Text-only entries use the full width.
+// A photo fills the card when there is no caption.
 struct PostCard: View {
     let post: Post
 
-    /// 卡片统一高度，让时间线像一页页书一样整齐
+    /// A fixed height keeps the cards uniform throughout the timeline.
     private let cardHeight: CGFloat = 190
 
     var body: some View {
         Group {
             if isPurePhoto {
-                // 纯图片：铺满整卡，左下角小日期牌
+                // Overlay the date in the lower-left corner of a full-width photo.
                 photoPage
                     .overlay(alignment: .bottomLeading) {
                         Text(post.createdAt, format: .dateTime.month().day().hour().minute())
@@ -36,7 +36,7 @@ struct PostCard: View {
                                 .frame(width: geo.size.width / 2)
                         }
                     }
-                    // 书脊：左右两半中间一条淡淡的竖线
+                    // A faint vertical divider separates the two pages.
                     .overlay(alignment: .center) {
                         if hasPhoto {
                             Rectangle()
@@ -54,7 +54,7 @@ struct PostCard: View {
 
     private var hasPhoto: Bool { firstPhoto != nil }
 
-    /// 只有图片、文字为空（或只有空白）
+    /// True when the entry has photos and the caption is empty or contains only whitespace.
     private var isPurePhoto: Bool {
         hasPhoto && post.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
@@ -64,7 +64,7 @@ struct PostCard: View {
         return PhotoStore.load(filename: filename)
     }
 
-    // MARK: - 左页：日期 + 文字开头
+    // MARK: - Left page with date and text preview
 
     private var textPage: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -88,7 +88,7 @@ struct PostCard: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    // MARK: - 右页：第一张照片铺满，多图时右下角小角标
+    // MARK: - Right page with the first photo and a badge for additional photos
 
     private var photoPage: some View {
         GeometryReader { geo in

@@ -2,8 +2,8 @@ import SwiftUI
 import SwiftData
 import PhotosUI
 
-// 发帖：文字 + 最多 9 张照片
-// 用 PhotosPicker 选图，不需要相册权限弹窗；发布时照片复制进 app 沙盒
+// Compose an entry with text, up to nine photos, or both.
+// PhotosPicker needs no full library access. Publishing copies selected photos into the app sandbox.
 struct ComposeView: View {
     let strings: Strings
     @Environment(\.modelContext) private var modelContext

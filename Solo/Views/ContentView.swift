@@ -1,18 +1,18 @@
 import SwiftUI
 
-// 一日 / One Day —— 暖杏底 + 绿 / 灰 / 黑字交替主题
-// 字体：设置里可切换（苹方默认 / 宋体 / 楷体 / 圆体，见 AppFontChoice），
-// 苹方由系统提供，其余字体随应用打包。
+// One Day pairs a warm apricot background with green, grey and near-black text.
+// AppFontChoice offers PingFang (default), Songti, Kaiti and Yuanti in Settings.
+// iOS provides PingFang. The app bundles the other three fonts.
 enum AppTheme {
-    /// 正式版与演示版共用 #FFE4B5。
+    /// Solo and OneDayDemo share the same background colour (#FFE4B5).
     static let background = Color(.sRGB, red: 1, green: 228.0 / 255, blue: 181.0 / 255)
-    /// 卡片底：半透明白，放在橙黄底上
+    /// Translucent white lets the apricot background show through each card.
     static let card = Color.white.opacity(0.70)
-    /// 强调 / 标题：深绿 #2E5A3D
+    /// Dark green for headings and accents (#2E5A3D).
     static let green = Color(red: 0.18, green: 0.35, blue: 0.24)
-    /// 次要文字：灰 #6E6E73
+    /// Grey for secondary text (#6E6E73).
     static let gray = Color(red: 0.43, green: 0.43, blue: 0.45)
-    /// 正文主文字：近黑 #1A1A1A，与绿 / 灰交替使用
+    /// Near-black for body text (#1A1A1A).
     static let black = Color(red: 0.10, green: 0.10, blue: 0.10)
 
     static func font(_ choice: AppFontChoice, size: CGFloat, weight: Font.Weight) -> Font {
@@ -20,7 +20,7 @@ enum AppTheme {
     }
 }
 
-// 让每个使用主题字体的视图直接观察设置，切换时保留导航和编辑状态。
+// Observe font changes in each view to preserve navigation and editing state.
 private struct AppFontModifier: ViewModifier {
     @AppStorage("appFont") private var choice = AppFontChoice.pingfang
     let size: CGFloat
@@ -53,7 +53,7 @@ struct ContentView: View {
             }
         }
         .allowsHitTesting(!showingSplash)
-        // 过渡页用 overlay 盖在最上层（含首次 onboarding 之前），每次冷启动都显示
+        // Show the splash screen on every cold launch, including before onboarding.
         .overlay {
             if showingSplash {
                 SplashView(strings: strings) {
@@ -72,7 +72,7 @@ struct ContentView: View {
         }
         .tint(AppTheme.green)
         .environment(\.locale, strings.locale)
-        // 正式版过渡页不自动消失：停留到用户轻触任意处才进入，确保每次打开都看得到那句话
+        // In Solo, the quote stays visible until the user taps anywhere on the screen.
     }
 
     private func dismissSplash() {

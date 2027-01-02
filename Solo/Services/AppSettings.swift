@@ -2,8 +2,8 @@ import Foundation
 import UIKit
 
 // MARK: - Language
-// 语言：默认跟随系统，设置里可手动切 System / 中文 / English，存 AppStorage("appLanguage")。
-// 所有界面文案走 Strings，不用 .strings 文件，切换立即生效、不用重启。
+// Follow the system language by default. AppStorage("appLanguage") also supports Chinese and English overrides.
+// Strings updates the interface immediately when the language changes.
 
 enum AppLanguage: String, CaseIterable {
     case system
@@ -140,14 +140,14 @@ struct Strings {
 }
 
 // MARK: - Font
-// 字体：设置里可切换，存 AppStorage("appFont")，默认苹方（保持现有外观）。
+// AppStorage("appFont") stores the selected typeface. The default is PingFang.
 enum AppFontChoice: String, CaseIterable {
     case pingfang
     case songti
     case kaiti
     case yuanti
 
-    /// 设置页里显示的名字（中英双语）
+    /// The font name shown in Settings in Chinese or English.
     func displayName(isChinese: Bool) -> String {
         switch self {
         case .pingfang: return isChinese ? "苹方" : "PingFang"
@@ -157,7 +157,7 @@ enum AppFontChoice: String, CaseIterable {
         }
     }
 
-    // 使用字体文件内部的 PostScript 名。苹方由系统提供。
+    // Use each font’s PostScript name. iOS provides PingFang.
     var postScriptName: String {
         switch self {
         case .pingfang: return "PingFangSC-Regular"
@@ -169,7 +169,7 @@ enum AppFontChoice: String, CaseIterable {
 }
 
 // MARK: - Profile (avatar)
-// 头像存在沙盒 Documents/avatar.jpg；昵称和语言存 AppStorage。
+// The avatar lives in Documents/avatar.jpg. AppStorage holds the nickname and language.
 enum ProfileStore {
     private static var avatarURL: URL {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]

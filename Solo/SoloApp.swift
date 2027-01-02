@@ -3,13 +3,13 @@ import SwiftData
 import UIKit
 import CoreText
 
-// Solo v1 —— 只给自己看的帖子流
-// 数据 100% 存在本机，无服务器、无账号
+// One Day is a private timeline of your own journal entries.
+// The app stores entries locally and requires no account or backend.
 
 @main
 struct SoloApp: App {
     init() {
-        // 仅在系统没有自动注册时尝试从应用资源加载。
+        // Register bundled fonts only if iOS has not already registered them.
         for choice in AppFontChoice.allCases where choice != .pingfang {
             let name = choice.postScriptName
             guard UIFont(name: name, size: 17) == nil else { continue }

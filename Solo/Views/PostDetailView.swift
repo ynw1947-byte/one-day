@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-// 帖子详情：全文 + 大图，可编辑文字、可删除（连照片一起从沙盒删掉）
+// Show the full text and photos. Users can edit the text or delete the entry and its local photos.
 struct PostDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss

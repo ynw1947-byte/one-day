@@ -7,7 +7,7 @@ import UIKit
 
 struct AvatarView: View {
     var size: CGFloat = 36
-    // 头像文件变化时靠外部刷新；这里每次出现都重新读沙盒
+    // Reload the avatar from disk on appearance to pick up changes made elsewhere.
     @State private var image: UIImage? = ProfileStore.loadAvatar()
 
     var body: some View {
@@ -32,8 +32,8 @@ struct AvatarView: View {
 }
 
 // MARK: - Splash / transition page
-// 每次打开先看一遍这句话，轻触任意处进入主页（不自动消失）。
-// 中文竖排（港版书式，从右往左读）；英文横排居中。
+// On launch, tap anywhere to dismiss the quote. Only the demo advances automatically.
+// Chinese reads vertically from right to left. English uses centred horizontal lines.
 
 struct SplashView: View {
     let strings: Strings
@@ -41,7 +41,7 @@ struct SplashView: View {
 
     var body: some View {
         ZStack {
-            // 全屏不透明底，确保盖住下面所有内容
+            // Keep the underlying views hidden behind an opaque full-screen background.
             AppTheme.background
                 .ignoresSafeArea()
             if strings.isChinese {
@@ -288,7 +288,7 @@ struct ProfileSettingsView: View {
                         selectedFont = choice
                     } label: {
                         HStack {
-                            // 每个选项用它自己的字体预览
+                            // Preview each option in its own typeface.
                             Text(choice.displayName(isChinese: strings.isChinese))
                                 .font(AppTheme.font(choice, size: 17, weight: .medium))
                                 .foregroundStyle(AppTheme.black)

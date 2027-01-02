@@ -1,15 +1,15 @@
 import Foundation
 import SwiftData
 
-// 一条记录：文字 + 若干照片（存在 app 沙盒里）+ 人脸数
+// A journal entry stores text, local photo references and a face count.
 @Model
 final class Post {
     @Attribute(.unique) var id: UUID
     var text: String
     var createdAt: Date
-    /// 沙盒内的图片文件名（按发布顺序）
+    /// Photo filenames in the order they appear in the entry.
     var photoFilenames: [String]
-    /// 所有照片里的人脸总数（Vision 本机识别，完全离线）
+    /// Total face detections across the photos, computed offline with Vision.
     var faceCount: Int
 
     init(

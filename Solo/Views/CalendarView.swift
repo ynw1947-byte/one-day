@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-// 日历：哪一天发过什么一目了然，有记录的日子下面有个小圆点
+// A dot marks each day with at least one journal entry.
 struct CalendarView: View {
     let strings: Strings
     @Query(sort: \Post.createdAt) private var posts: [Post]
@@ -14,7 +14,7 @@ struct CalendarView: View {
         calendar.date(byAdding: .month, value: monthOffset, to: Date()) ?? Date()
     }
 
-    // 当月日历格子：前面补 nil 对齐星期
+    // Pad the start of the month with nil values to align dates with weekdays.
     private var daysInGrid: [Date?] {
         guard let monthStart = calendar.date(from: calendar.dateComponents([.year, .month], from: visibleMonth)),
               let range = calendar.range(of: .day, in: .month, for: visibleMonth) else { return [] }

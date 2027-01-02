@@ -1,16 +1,16 @@
 import SwiftUI
 import SwiftData
 
-// 主页：左上「我的一日」标题按钮（点进日历+回忆），右上头像+昵称（点进我的/设置），
-// 底部正中间 + 写日记。主页只显示今天的记录（2026-12-28 定）：
-// 到了新的一天自动清空，以前的日子去「我的一日」里的日历看。
+// My One Day opens Calendar and Memories. The avatar and nickname open profile settings.
+// The bottom-centre button starts a new entry. The timeline shows only today’s entries.
+// When the day changes, earlier entries remain available in the calendar.
 struct TimelineView: View {
     let strings: Strings
     @Query(sort: \Post.createdAt, order: .reverse) private var posts: [Post]
     @AppStorage("nickname") private var nickname = ""
     @State private var showingCompose = false
 
-    /// 主页只留今天的记录；昨天及以前的在日历里看
+    /// Filter by the current local day without deleting earlier entries.
     private var todayPosts: [Post] {
         posts.filter { Calendar.current.isDateInToday($0.createdAt) }
     }
@@ -42,7 +42,7 @@ struct TimelineView: View {
                                 .listRowSeparator(.hidden)
                                 .listRowBackground(Color.clear)
                             }
-                            // 给底部 + 按钮留出空间
+                            // Leave room for the floating compose button.
                             Color.clear
                                 .frame(height: 72)
                                 .listRowSeparator(.hidden)
@@ -54,7 +54,7 @@ struct TimelineView: View {
                     }
                 }
 
-                // 底部正中间：写日记
+                // Centre the compose button at the bottom of the screen.
                 Button { showingCompose = true } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 26, weight: .semibold))

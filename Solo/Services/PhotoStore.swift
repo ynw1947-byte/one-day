@@ -1,7 +1,7 @@
 import UIKit
 
-// 照片存在 app 自己的沙盒里（Documents/PostImages）。
-// 发布时从系统相册复制一份进来，之后删掉相册原图也不影响帖子。
+// The main app stores journal photos in Documents/PostImages.
+// Each entry keeps its own copy even if the original is deleted from Photos.
 enum PhotoStore {
     private static var directory: URL {
         #if DEMO
@@ -16,7 +16,7 @@ enum PhotoStore {
         return dir
     }
 
-    /// 存图进沙盒，返回文件名。会自动压缩到最长边 2048px、JPEG 0.85。
+    /// Returns the filename after scaling the longest side to at most 2048 points and encoding a JPEG at 85% quality.
     static func save(_ image: UIImage) -> String? {
         let filename = UUID().uuidString + ".jpg"
         let url = directory.appendingPathComponent(filename)
