@@ -20,7 +20,7 @@ I built **One Day** to help people rediscover the value of their own ordinary da
 
 **I hope that paying closer attention to your own life can gradually make your world bigger.** As you make time for what you care about, you may meet people who bring that same care to their own lives.
 
-Maybe you start taking a longer route home because you like the walk. One afternoon you invite a classmate along. Soon you’re walking home together every week, and somewhere along the way, a classmate has become a friend.
+Maybe you start taking a longer route home because you like the walk. Over time, you notice that someone from your class takes the same route. Soon you’re walking home together every week, and somewhere along the way, a classmate has become a friend.
 
 In **Memories**, you can revisit this day in past years. A feature called **Your World** estimates how many different people appear in your photos this month or year and compares that with the previous period. A number can’t tell you what a friendship means. It might prompt you to look back and remember how one started.
 
